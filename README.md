@@ -1,6 +1,6 @@
 # Renga MCP Server
 
-MCP-сервер для российской BIM-системы **Renga**. Через него Claude и другие MCP-клиенты читают, анализируют и (по явному разрешению) изменяют модель, открытую в запущенной Renga. Доступ к модели идёт только через официальный COM API Renga.
+MCP-сервер для САПР **Renga**. Через него Claude и другие MCP-клиенты читают, анализируют и изменяют модель, открытую в запущенной Renga. Доступ к модели через  COM API Renga.
 
 > Статус: **версия 0.3.0.** Реализация сверена с официальным Renga SDK (API v2.50). Сборка и автоматические тесты (193 шт.: 109 моста + 84 сервера) проходят без Renga. **Чтение модели проверено на живой Renga 9.3.32980** (самотест, smoke моста и MCP), координаты точки вставки сверены с планом. Новое в 0.3.0 — вызовы со структурами COM: ось стены и габариты по 3D-сетке **проверены на живой Renga** 19.10.2026; создание по координатам, перенос, остальная запись и IFC-экспорт — ещё нет. Текущее состояние — в [STATUS.md](STATUS.md), итоги — в [docs/final-report.md](docs/final-report.md).
 
@@ -46,26 +46,25 @@ MCP-сервер для российской BIM-системы **Renga**. Че�
 ```
 
 - **MCP-сервер (`server/`, TypeScript):** определения 44 инструментов, схемы `zod`, единый формат результатов и ошибок, подтверждения, идемпотентность, журнал изменений, движок аудита, экспорт.
-- **Мост (`bridge/`, C#/.NET 8):** отдельный процесс. Подключается к уже запущенной Renga через Running Object Table (официальный механизм), выполняет фиксированный набор операций на одном STA-потоке, следит за тайм-аутами.
+- **Мост (`bridge/`, C#/.NET 8):** Подключается к уже запущенной Renga через Running Object Table (официальный механизм), выполняет фиксированный набор операций на одном STA-потоке, следит за тайм-аутами.
 - **Плагин Renga не нужен:** внешний COM-доступ официально поддерживается и даёт доступ ко всему API. Обоснование выбора — в [docs/architecture.md](docs/architecture.md).
 
 ## Поддерживаемые версии и требования
 
 | Компонент | Требование |
 |---|---|
-| ОС | Windows 10/11 x64 (COM API Renga есть только в Windows) |
-| Renga | Разработано и сверено по **Renga Professional 9.3.32980** и **Renga SDK API v2.50** (библиотеки типов совпадают). Работа на этой версии **ещё не проверена на живой модели** (см. ниже). Другие версии не проверялись. |
-| .NET | Runtime 8.x для работы; SDK 8+ только для сборки. Renga 9.3 сама использует .NET 8. |
+| ОС | Windows 10/11 x64 |
+| Renga | Разработано и сверено по **Renga Professional 9.3.32980** и **Renga SDK API v2.50** |
+| .NET | Runtime 8.x для работы; SDK 8+ только для сборки.  |
 | Node.js | 20 LTS или новее |
-| MCP-клиент | Claude Code, Claude Desktop или другой клиент с транспортом stdio |
+| MCP-клиент | Claude Code, Claude Desktop, Codex или другой клиент с транспортом stdio |
 
 ## Renga SDK и источники
 
-- Документация API: <https://help.rengabim.com/api/> (версия API на сайте — 2.50)
-- Renga SDK: <https://rengabim.com/sdk/> (при разработке страница была недоступна; использована локальная копия SDK API v2.50)
+- Документация API: <https://help.rengabim.com/api/> 
+- Renga SDK: <https://rengabim.com/sdk/> 
 - Официальные примеры: <https://github.com/RengaSoftware>
-- Открытый проект [renga_ai](https://github.com/i-savelev/renga_ai) (MIT, Python + comtypes): подсказал, что Renga принимает структуры COM (`Point2D`, `Placement3D`) при раннем связывании, и способ создания стены по двум точкам (`IMath.CreateLineSegment2D` → `IBaseline2DObject.SetBaseline`). Код не заимствован; подход перенесён в мост (вызовы через vtable, см. [docs/architecture.md](docs/architecture.md)).
-- Открытый проект [rnpmcp](https://github.com/proovcme/rnpmcp) (MIT, C#): подсказал соединение портов через `IEngineeringObjectConnector`, чтение портов, скаты кровли, режим «выполнить и откатить» и ограничения `SetPlacement`. Код не заимствован.
+
 
 Правовые замечания, в том числе о файлах, сгенерированных из библиотеки типов и SDK, — в [NOTICE.md](NOTICE.md).
 
@@ -147,7 +146,6 @@ claude mcp get renga
 claude mcp add --scope user -e RENGA_MCP_BRIDGE_PATH="C:\...\renga-mcp\release\bridge\RengaMcp.Bridge.dll" --transport stdio renga -- node "C:\...\renga-mcp\release\server\renga-mcp-server.mjs"
 ```
 
-Внутри Claude Code состояние показывает команда `/mcp`.
 
 ## Подключение к Claude Desktop
 
@@ -155,7 +153,22 @@ claude mcp add --scope user -e RENGA_MCP_BRIDGE_PATH="C:\...\renga-mcp\release\b
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -ClaudeDesktop
 ```
 
+
 Скрипт добавляет сервер `renga` в `%APPDATA%\Claude\claude_desktop_config.json`, сохраняя другие серверы (например, `revit-mcp`), и создаёт резервную копию. После этого Claude Desktop нужно полностью закрыть и запустить снова. Пример ручной настройки — [examples/claude_desktop_config.example.json](examples/claude_desktop_config.example.json). Журналы Claude Desktop: `%APPDATA%\Claude\logs\mcp-server-renga.log`.
+
+## Подключение к Codex
+
+$server = (Resolve-Path '.\release\server\renga-mcp-server.mjs').Path
+$bridge = (Resolve-Path '.\release\bridge\RengaMcp.Bridge.dll').Path
+
+codex.cmd mcp add renga `
+  --env "RENGA_MCP_BRIDGE_PATH=$bridge" `
+  --env "RENGA_MCP_ALLOW_WRITES=1" `
+  -- node "$server"
+
+codex.cmd mcp list
+codex.cmd
+
 
 ## Примеры запросов
 
