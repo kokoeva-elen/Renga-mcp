@@ -1,0 +1,70 @@
+{
+  "name": "Пример набора правил (экспертные проверки)",
+  "version": "1.0",
+  "description": "Пример формата для renga_run_custom_audit. Правила ниже — экспертные проверки, а не нормативные требования. Замените ключи свойств на свойства вашего проекта (renga_get_project_properties).",
+  "rules": [
+    {
+      "kind": "required",
+      "id": "mark-filled",
+      "description": "У стен, дверей и окон заполнена марка",
+      "types": ["Wall", "Door", "Window"],
+      "fields": [{ "field": "mark" }],
+      "severity": "warning",
+      "recommendation": "Заполните марку объекта или его стиля."
+    },
+    {
+      "kind": "unique",
+      "id": "room-number-unique",
+      "description": "Номера помещений уникальны в пределах этажа",
+      "types": ["Room"],
+      "field": { "field": "parameter", "key": "RoomNumber" },
+      "scope": "level",
+      "severity": "error"
+    },
+    {
+      "kind": "pattern",
+      "id": "class-code-format",
+      "description": "Код классификатора в формате NN.NN.NN (формат задаёт заказчик)",
+      "types": ["Wall", "Floor", "Column", "Beam"],
+      "field": { "field": "property", "key": "Код классификатора" },
+      "pattern": "^\\d{2}(\\.\\d{2}){1,3}$",
+      "severity": "warning"
+    },
+    {
+      "kind": "consistency",
+      "id": "same-style-same-code",
+      "description": "Объекты с одинаковым именем имеют одинаковый код классификатора",
+      "key_field": { "field": "name" },
+      "dependent_field": { "field": "property", "key": "Код классификатора" },
+      "severity": "info"
+    },
+    {
+      "kind": "material",
+      "id": "material-assigned",
+      "types": ["Wall", "Floor", "Roof", "Column", "Beam"],
+      "require": "any",
+      "severity": "warning"
+    },
+    {
+      "kind": "condition",
+      "id": "door-fire-rating",
+      "description": "Для дверей заполнен предел огнестойкости (пример правила с условием)",
+      "types": ["Door"],
+      "when": [],
+      "require": [{ "field": "property", "key": "Предел огнестойкости", "op": "not_empty" }],
+      "severity": "warning"
+    },
+    {
+      "kind": "condition",
+      "id": "normative-example",
+      "description": "Пример нормативного правила: ссылка на документ обязательна. Проверьте пункт и значение перед использованием.",
+      "normative": true,
+      "reference": "<укажите документ и пункт, например: СП ..., п. ...>",
+      "types": ["Wall"],
+      "when": [{ "field": "level", "op": "equals", "value": "Этаж 1" }],
+      "require": [{ "field": "parameter", "key": "WallHeight", "op": "lte", "value": 4200 }],
+      "severity": "error",
+      "message": "Высота стены первого этажа превышает значение, заданное в правиле"
+    }
+  ]
+}

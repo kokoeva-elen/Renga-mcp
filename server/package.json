@@ -1,0 +1,42 @@
+{
+  "name": "renga-mcp-server",
+  "version": "0.3.0",
+  "description": "MCP server for the Renga BIM system (reads and edits the open Renga model through the official COM API).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "renga-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test --test-reporter=spec \"dist-test/tests/**/*.test.js\"",
+    "start": "node dist/index.js",
+    "smoke": "node scripts/smoke.mjs",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "renga",
+    "bim",
+    "model-context-protocol"
+  ],
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

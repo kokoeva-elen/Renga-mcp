@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "renga": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\Users\\<USER>\\Desktop\\RENGA MCP\\renga-mcp\\server\\dist\\index.js"],
+      "env": {
+        "RENGA_MCP_BRIDGE_PATH": "C:\\Users\\<USER>\\Desktop\\RENGA MCP\\renga-mcp\\bridge\\bin\\RengaMcp.Bridge.exe",
+        "RENGA_MCP_ALLOW_WRITES": "0",
+        "RENGA_MCP_EXPORT_DIR": "C:\\RengaExports",
+        "RENGA_MCP_IFC_MAPPING_DIR": "C:\\RengaIfcMapping",
+        "RENGA_MCP_LOG_LEVEL": "info"
+      }
+    }
+  }
+}

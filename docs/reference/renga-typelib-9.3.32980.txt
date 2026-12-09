@@ -1,0 +1,1772 @@
+// Renga  libid={0ec5d324-8b9f-4d30-84ed-ab711618d1c1}  version 1.0
+// Renga Type Library
+
+dispatch IUI : IDispatch  {ab11d0cf-6622-4962-bd64-d8dc197e8de7} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT CreateAction([out,retval] IAction** ppAction)
+    [func] HRESULT CreateActionWithId([in] GUID Id, [out,retval] IAction** ppAction)
+    [func] HRESULT GetAction([in] GUID Id, [out,retval] IAction** ppAction)
+    [func] HRESULT AddExtensionToPrimaryPanel([in] IUIPanelExtension* pUIPanelExtension)
+    [func] HRESULT AddExtensionToActionsPanel([in] IUIPanelExtension* pUIPanelExtension, [in] ViewType viewType_)
+    [func] HRESULT AddToolButtonToActionsPanel([in] IAction* pAction, [in] ViewType viewType_)
+    [func] HRESULT CreateUIPanelExtension([out,retval] IUIPanelExtension** ppUIPanelExtension)
+    [func] HRESULT CreateSplitButton([in] IAction* pDefaultAction, [out,retval] ISplitButton** ppSplitButton)
+    [func] HRESULT CreateDropDownButton([out,retval] IDropDownButton** ppDropDownButton)
+    [func] HRESULT AddContextMenu([in] GUID* pId, [in] IContextMenu* pMmenu, [in] ViewType viewType_, [in] ContextMenuShowCase showCase_)
+    [func] HRESULT ShowMessageBox([in] MessageIcon icon_, [in] BSTR title_, [in] BSTR text_)
+    [func] HRESULT ShowSaveFileDialog([in] BSTR title, [in] BSTR defaultPath, [in] BSTR filter, [out,retval] BSTR* pFileName)
+    [func] HRESULT ShowOpenFileDialog([in] BSTR title_, [in] BSTR defaultPath, [in] BSTR filter, [out,retval] BSTR* pFileName)
+    [func] HRESULT CreateImage([out,retval] IImage** ppImage)
+    [func] HRESULT CreateContextMenu([out,retval] IContextMenu** ppContextMenu)
+    [func] HRESULT AddExportAction([in] IAction* pAction)
+    [func] HRESULT AddContextMenuS([in] BSTR uniqueId_, [in] IContextMenu* pMmenu, [in] ViewType viewType_, [in] ContextMenuShowCase showCase_)
+    [func] HRESULT GetControlVisibility([in] GUID Id, [out,retval] VARIANT_BOOL* pIsVisible)
+    [func] HRESULT SetControlVisibility([in] GUID Id, [in] VARIANT_BOOL isVisible)
+    [func] HRESULT GetControlVisibilityS([in] BSTR Id, [out,retval] VARIANT_BOOL* pIsVisible)
+    [func] HRESULT SetControlVisibilityS([in] BSTR Id, [in] VARIANT_BOOL isVisible)
+    [func] HRESULT CreateToolButton([out,retval] IToolButton** ppToolButton)
+    [func] HRESULT CreateToolButtonWithId([in] GUID Id, [out,retval] IToolButton** ppToolButton)
+    [func] HRESULT CreateSplitButtonWithId([in] GUID Id, [in] IAction* pDefaultAction, [out,retval] ISplitButton** ppSplitButton)
+    [func] HRESULT CreateDropDownButtonWithId([in] GUID Id, [out,retval] IDropDownButton** ppDropDownButton)
+    [func] HRESULT CreateToolButtonWithIdS([in] BSTR Id, [out,retval] IToolButton** ppToolButton)
+    [func] HRESULT CreateSplitButtonWithIdS([in] BSTR Id, [in] IAction* pDefaultAction, [out,retval] ISplitButton** ppSplitButton)
+    [func] HRESULT CreateDropDownButtonWithIdS([in] BSTR Id, [out,retval] IDropDownButton** ppDropDownButton)
+
+dispatch IAction : IDispatch  {5fb2d8a8-ee98-41bf-94a9-97d9bdbf246f} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [propget] HRESULT DisplayName([out,retval] BSTR* pName)
+    [propput] HRESULT DisplayName([in] BSTR _)
+    [propget] HRESULT ToolTip([out,retval] BSTR* pToolTip)
+    [propput] HRESULT ToolTip([in] BSTR _)
+    [propget] HRESULT Enabled([out,retval] VARIANT_BOOL* Enabled)
+    [propput] HRESULT Enabled([in] VARIANT_BOOL _)
+    [propget] HRESULT Checkable([out,retval] VARIANT_BOOL* pCheckable)
+    [propput] HRESULT Checkable([in] VARIANT_BOOL _)
+    [propget] HRESULT Checked([out,retval] VARIANT_BOOL* pChecked)
+    [propput] HRESULT Checked([in] VARIANT_BOOL _)
+    [propput] HRESULT Icon([in] IImage* _)
+    [propget] HRESULT Visible([out,retval] VARIANT_BOOL* pVisible)
+    [propput] HRESULT Visible([in] VARIANT_BOOL _)
+    [func] HRESULT Trigger()
+
+dispatch IImage : IDispatch  {38bd3999-a5f5-4b19-a59b-99e5c41bed1d} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT LoadFromData([in] SAFEARRAY(unsigned char) data, [in] ImageFormat format)
+    [func] HRESULT LoadFromFile([in] BSTR path_)
+    [func] HRESULT SaveToFile([in] BSTR path_, [in] ImageFormat format)
+    [func] HRESULT SaveToData([in] ImageFormat format, [out,retval] SAFEARRAY(unsigned char)* pData)
+
+enum ImageFormat  {None} []
+    ImageFormat_Undefined = 0
+    ImageFormat_BMP = 1
+    ImageFormat_PNG = 2
+
+dispatch IUIPanelExtension : IDispatch  {cf2faa60-465c-4aac-a202-09f19799452f} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT AddToolButton([in] IAction* pAction)
+    [func] HRESULT AddSplitButton([in] ISplitButton* pSplitButton)
+    [func] HRESULT AddDropDownButton([in] IDropDownButton* pDropDownButton)
+    [func] HRESULT AddToolButton2([in] IToolButton* pToolButton)
+
+dispatch ISplitButton : IDispatch  {57477194-72a3-4f0d-a722-462d5df46f62} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT AddAction([in] IAction* pAction)
+    [func] HRESULT AddSeparator()
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [propget] HRESULT IdS([out,retval] BSTR* pId)
+    [propget] HRESULT TextVisible([out,retval] VARIANT_BOOL* pTextVisible)
+    [propput] HRESULT TextVisible([in] VARIANT_BOOL _)
+
+dispatch IDropDownButton : IDispatch  {2e341e2e-923b-47ac-9777-919af8b6fdf5} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT AddAction([in] IAction* pAction)
+    [func] HRESULT AddSeparator()
+    [propput] HRESULT Icon([in] IImage* _)
+    [propput] HRESULT ToolTip([in] BSTR _)
+    [propget] HRESULT ToolTip([out,retval] BSTR* pToolTip)
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [propget] HRESULT IdS([out,retval] BSTR* pId)
+    [propget] HRESULT TextVisible([out,retval] VARIANT_BOOL* pTextVisible)
+    [propput] HRESULT TextVisible([in] VARIANT_BOOL _)
+
+dispatch IToolButton : IDispatch  {91404937-1786-43b9-8b97-4b1e3d7a72fd} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Action([out,retval] IAction** ppAction)
+    [propput] HRESULT Action([in] IAction* _)
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [propget] HRESULT IdS([out,retval] BSTR* pId)
+    [propget] HRESULT TextVisible([out,retval] VARIANT_BOOL* pTextVisible)
+    [propput] HRESULT TextVisible([in] VARIANT_BOOL _)
+
+enum ViewType  {None} []
+    ViewType_Undefined = 0
+    ViewType_ProjectExplorer = 1
+    ViewType_View3D = 2
+    ViewType_Level = 3
+    ViewType_Section = 4
+    ViewType_Facade = 5
+    ViewType_Drawing = 6
+    ViewType_Table = 7
+    ViewType_Schedule = 8
+    ViewType_SectionProfile = 9
+    ViewType_Assembly = 10
+    ViewType_PipeSystem = 11
+    ViewType_DuctSystem = 12
+    ViewType_ElectricalSystem = 13
+
+dispatch IContextMenu : IDispatch  {4538c4d5-5fe0-4288-8e58-30f099b8b703} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT AddActionItem([in] IAction* pAction, [out,retval] IContextMenuItem** ppItem)
+    [func] HRESULT AddNodeItem([out,retval] IContextMenuNodeItem** ppItem)
+    [func] HRESULT AddSeparator()
+
+dispatch IContextMenuItem : IDispatch  {f7a588de-f313-4312-931d-9c65159717b3} [dual,nonextensible,oleautomation,dispatchable]
+
+dispatch IContextMenuNodeItem : IContextMenuItem  {4b5ed39f-69af-4ed6-a76a-1c83c85871a5} [dual,nonextensible,oleautomation,dispatchable]
+    [propput] HRESULT DisplayName([in] BSTR _)
+    [func] HRESULT AddActionItem([in] IAction* pAction, [out,retval] IContextMenuItem** ppItem)
+    [func] HRESULT AddNodeItem([out,retval] IContextMenuNodeItem** ppItem)
+    [func] HRESULT AddSeparator()
+    [propget] HRESULT DisplayName([out,retval] BSTR* displayName_)
+
+enum ContextMenuShowCase  {None} []
+    ContextMenuShowCase_Scene = 0
+    ContextMenuShowCase_Selection = 1
+
+enum MessageIcon  {None} []
+    MessageIcon_NoIcon = 0
+    MessageIcon_Info = 1
+    MessageIcon_Warning = 2
+    MessageIcon_Error = 3
+    MessageIcon_Question = 4
+
+dispatch IOperation : IDispatch  {d4553852-96ba-4f90-a33a-5bc6c4379045} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Start()
+    [func] HRESULT Apply()
+    [func] HRESULT Rollback()
+
+dispatch IProperty : IDispatch  {8bcca074-d8d4-4ebb-85ff-e558db1660ed} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT SetDoubleValue([in] double value_)
+    [func] HRESULT SetStringValue([in] BSTR value_)
+    [func] HRESULT GetDoubleValue([out,retval] double* pValue)
+    [func] HRESULT GetStringValue([out,retval] BSTR* pValue)
+    [propget] HRESULT Type([out,retval] PropertyType* pType)
+    [func] HRESULT ResetValue()
+    [func] HRESULT HasValue([out,retval] VARIANT_BOOL* pResult)
+    [propget] HRESULT Id([out,retval] GUID* pPropertyId)
+    [propget] HRESULT IdS([out,retval] BSTR* pPropertyId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [func] HRESULT SetAngleValue([in] double value_, [in] AngleUnit unit)
+    [func] HRESULT SetAreaValue([in] double value_, [in] AreaUnit unit)
+    [func] HRESULT SetBooleanValue([in] VARIANT_BOOL value_)
+    [func] HRESULT SetEnumerationValue([in] BSTR value_)
+    [func] HRESULT SetIntegerValue([in] int value_)
+    [func] HRESULT SetLengthValue([in] double value_, [in] LengthUnit unit)
+    [func] HRESULT SetLogicalValue([in] Logical value_)
+    [func] HRESULT SetMassValue([in] double value_, [in] MassUnit unit)
+    [func] HRESULT SetVolumeValue([in] double value_, [in] VolumeUnit unit)
+    [func] HRESULT GetAngleValue([in] AngleUnit unit, [out,retval] double* pValue)
+    [func] HRESULT GetAreaValue([in] AreaUnit unit, [out,retval] double* pValue)
+    [func] HRESULT GetBooleanValue([out,retval] VARIANT_BOOL* pValue)
+    [func] HRESULT GetEnumerationValue([out,retval] BSTR* pValue)
+    [func] HRESULT GetIntegerValue([out,retval] int* pValue)
+    [func] HRESULT GetLengthValue([in] LengthUnit unit, [out,retval] double* pValue)
+    [func] HRESULT GetLogicalValue([out,retval] Logical* pValue)
+    [func] HRESULT GetMassValue([in] MassUnit unit, [out,retval] double* pValue)
+    [func] HRESULT GetVolumeValue([in] VolumeUnit unit, [out,retval] double* pValue)
+
+enum PropertyType  {None} []
+    PropertyType_Undefined = 0
+    PropertyType_Double = 1
+    PropertyType_String = 2
+    PropertyType_Angle = 3
+    PropertyType_Area = 4
+    PropertyType_Boolean = 5
+    PropertyType_Enumeration = 6
+    PropertyType_Integer = 7
+    PropertyType_Length = 8
+    PropertyType_Logical = 9
+    PropertyType_Mass = 10
+    PropertyType_Volume = 11
+
+enum AngleUnit  {None} []
+    AngleUnit_Unknown = 0
+    AngleUnit_Degrees = 1
+    AngleUnit_Radians = 2
+
+enum AreaUnit  {None} []
+    AreaUnit_Unknown = 0
+    AreaUnit_Millimeters2 = 1
+    AreaUnit_Centimeters2 = 2
+    AreaUnit_Meters2 = 3
+
+enum LengthUnit  {None} []
+    LengthUnit_Unknown = 0
+    LengthUnit_Millimeters = 1
+    LengthUnit_Centimeters = 2
+    LengthUnit_Inches = 3
+    LengthUnit_Meters = 4
+
+enum Logical  {None} []
+    Logical_False = 0
+    Logical_True = 1
+    Logical_Indeterminate = 2
+
+enum MassUnit  {None} []
+    MassUnit_Unknown = 0
+    MassUnit_Grams = 1
+    MassUnit_Kilograms = 2
+    MassUnit_Tons = 3
+
+enum VolumeUnit  {None} []
+    VolumeUnit_Unknown = 0
+    VolumeUnit_Millimeters3 = 1
+    VolumeUnit_Centimeters3 = 2
+    VolumeUnit_Meters3 = 3
+
+dispatch IPropertyContainer : IDispatch  {f8c7f785-4da3-4f3f-bb0d-a6e41a5b86a2} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Get([in] GUID propertyId, [out,retval] IProperty** ppProperty)
+    [func] HRESULT Contains([in] GUID propertyId, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetS([in] BSTR propertyId, [out,retval] IProperty** ppProperty)
+    [func] HRESULT ContainsS([in] BSTR propertyId, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetIds([out,retval] IGuidCollection** ppIds)
+
+dispatch IGuidCollection : IDispatch  {ee27e9f3-f775-4ad4-841a-55aa500006fa} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] GUID* pGUID)
+    [func] HRESULT GetS([in] int index, [out,retval] BSTR* pGUID)
+
+dispatch IPropertyManager : IDispatch  {58500a91-b7bb-4dff-ba50-a46f28407954} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT RegisterProperty([in] GUID propertyId, [in] PropertyDescription description_)
+    [func] HRESULT UnregisterProperty([in] GUID propertyId)
+    [propget] HRESULT PropertyCount([out,retval] int* pCount)
+    [func] HRESULT GetPropertyId([in] int index, [out,retval] GUID* pPropertyId)
+    [func] HRESULT GetPropertyDescription([in] GUID propertyId, [out,retval] PropertyDescription* pDescription)
+    [func] HRESULT IsPropertyRegistered([in] GUID propertyId, [out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT AssignPropertyToType([in] GUID propertyId, [in] GUID entityType)
+    [func] HRESULT UnassignPropertyFromType([in] GUID propertyId, [in] GUID entityType)
+    [func] HRESULT IsPropertyAssignedToType([in] GUID propertyId, [in] GUID entityType, [out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT RegisterPropertyS([in] BSTR propertyId, [in] BSTR name_, [in] PropertyType type_)
+    [func] HRESULT UnregisterPropertyS([in] BSTR propertyId)
+    [func] HRESULT GetPropertyIdS([in] int index, [out,retval] BSTR* pPropertyId)
+    [func] HRESULT GetPropertyNameS([in] BSTR propertyId, [out,retval] BSTR* pName)
+    [func] HRESULT GetPropertyTypeS([in] BSTR propertyId, [out,retval] PropertyType* pType)
+    [func] HRESULT IsPropertyRegisteredS([in] BSTR propertyId, [out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT AssignPropertyToTypeS([in] BSTR propertyId, [in] BSTR entityType)
+    [func] HRESULT UnassignPropertyFromTypeS([in] BSTR propertyId, [in] BSTR entityType)
+    [func] HRESULT IsPropertyAssignedToTypeS([in] BSTR propertyId, [in] BSTR entityType, [out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetPropertyName([in] GUID propertyId, [out,retval] BSTR* pName)
+    [func] HRESULT GetPropertyType([in] GUID propertyId, [out,retval] PropertyType* pType)
+    [func] HRESULT CreatePropertyDescription([in] BSTR name_, [in] PropertyType type_, [out,retval] IPropertyDescription** ppDescription)
+    [func] HRESULT RegisterProperty2([in] GUID propertyId, [in] IPropertyDescription* pDescription)
+    [func] HRESULT RegisterPropertyS2([in] BSTR propertyId, [in] IPropertyDescription* pDescription)
+    [func] HRESULT GetPropertyDescription2([in] GUID propertyId, [out,retval] IPropertyDescription** ppDescription)
+    [func] HRESULT GetPropertyDescription2S([in] BSTR propertyId, [out,retval] IPropertyDescription** ppDescription)
+    [func] HRESULT UpdateEnumValues([in] GUID propertyId, [in] SAFEARRAY(BSTR) pEnumItems, [in] SAFEARRAY(BSTR) pSubstitutionTable)
+    [func] HRESULT SetPropertyName([in] GUID propertyId, [in] BSTR Name)
+    [func] HRESULT GetExpression([in] GUID propertyId, [in] GUID entityType, [out,retval] BSTR* pExpression)
+    [func] HRESULT SetExpression([in] GUID propertyId, [in] GUID entityType, [in] BSTR expression)
+    [func] HRESULT GetCSVExportFlag([in] GUID propertyId, [in] GUID entityType, [out,retval] VARIANT_BOOL* pValue)
+    [func] HRESULT SetCSVExportFlag([in] GUID propertyId, [in] GUID entityType, [in] VARIANT_BOOL value)
+    [func] HRESULT GetExpressionS([in] BSTR propertyId, [in] BSTR entityType, [out,retval] BSTR* pExpression)
+    [func] HRESULT SetExpressionS([in] BSTR propertyId, [in] BSTR entityType, [in] BSTR expression)
+    [func] HRESULT GetCSVExportFlagS([in] BSTR propertyId, [in] BSTR entityType, [out,retval] VARIANT_BOOL* pValue)
+    [func] HRESULT SetCSVExportFlagS([in] BSTR propertyId, [in] BSTR entityType, [in] VARIANT_BOOL value)
+    [func] HRESULT ResetExpression([in] GUID propertyId, [in] GUID entityType)
+
+record PropertyDescription  {b1a42371-3b0e-4510-90b7-be50495bff33} []
+    BSTR Name;
+    PropertyType Type;
+
+dispatch IPropertyDescription : IDispatch  {1d239235-d8be-4e3c-8291-81aef7cf1f4c} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Type([out,retval] PropertyType* pType)
+    [func] HRESULT SetEnumerationItems([in] SAFEARRAY(BSTR) enumItems)
+    [func] HRESULT GetEnumerationItems([out,retval] SAFEARRAY(BSTR)* pEnumItems)
+
+dispatch IParameter : IDispatch  {094116c5-005e-4bde-a147-e16bd5807364} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ValueType([out,retval] ParameterValueType* pType)
+    [propget] HRESULT Definition([out,retval] IParameterDefinition** pParameterDefinition)
+    [func] HRESULT GetBoolValue([out,retval] VARIANT_BOOL* pValue)
+    [func] HRESULT SetBoolValue([in] VARIANT_BOOL value)
+    [func] HRESULT GetIntValue([out,retval] int* pValue)
+    [func] HRESULT SetIntValue([in] int value)
+    [func] HRESULT GetDoubleValue([out,retval] double* pValue)
+    [func] HRESULT SetDoubleValue([in] double value)
+    [func] HRESULT GetStringValue([out,retval] BSTR* pValue)
+    [func] HRESULT SetStringValue([in] BSTR value)
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [propget] HRESULT IdS([out,retval] BSTR* pId)
+    [propget] HRESULT HasValue([out,retval] VARIANT_BOOL* pValue)
+    [propget] HRESULT IsReadOnly([out,retval] VARIANT_BOOL* pValue)
+
+enum ParameterValueType  {None} []
+    ParameterValueType_Undefined = 0
+    ParameterValueType_Bool = 1
+    ParameterValueType_Int = 2
+    ParameterValueType_Double = 3
+    ParameterValueType_String = 4
+
+dispatch IParameterDefinition : IDispatch  {bfb03135-9584-4896-8097-05080e9ddc0d} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ParameterType([out,retval] ParameterType* pType)
+    [propget] HRESULT Text([out,retval] BSTR* pText)
+    [propget] HRESULT EnumerationItemTexts([out,retval] SAFEARRAY(BSTR)* pEnumItems)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT GroupText([out,retval] BSTR* pText)
+    [propget] HRESULT ReferencedEntityType([out,retval] GUID* pId)
+    [propget] HRESULT ReferencedEntityTypeS([out,retval] BSTR* pId)
+
+enum ParameterType  {None} []
+    ParameterType_Undefined = 0
+    ParameterType_Bool = 1
+    ParameterType_Int = 2
+    ParameterType_Double = 3
+    ParameterType_String = 4
+    ParameterType_Length = 5
+    ParameterType_Angle = 6
+    ParameterType_AppDefinedEnum = 7
+    ParameterType_IntID = 8
+    ParameterType_Area = 9
+    ParameterType_Volume = 10
+    ParameterType_Mass = 11
+    ParameterType_Temperature = 12
+    ParameterType_Density = 13
+    ParameterType_ThermalConductivity = 14
+    ParameterType_Voltage = 15
+    ParameterType_List = 16
+    ParameterType_UserDefinedEnum = 17
+    ParameterType_Elevation = 18
+    ParameterType_Pressure = 19
+
+dispatch IParameterContainer : IDispatch  {29cccdc9-6440-4a72-8198-047d9006d3b8} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] IGuidCollection** ppIds)
+    [func] HRESULT Contains([in] GUID Id, [out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT Get([in] GUID Id, [out,retval] IParameter** ppParameter)
+    [func] HRESULT ContainsS([in] BSTR Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetS([in] BSTR Id, [out,retval] IParameter** ppParameter)
+
+dispatch IModelObject : IDispatch  {41d65038-b943-4bbf-bc82-0ea6cfbb8745} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ObjectType([out,retval] GUID* pObjectType)
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [func] HRESULT GetProperties([out,retval] IPropertyContainer** ppPropertyContainer)
+    [func] HRESULT GetQuantities([out,retval] IQuantityContainer** ppQuantityContainer)
+    [propget] HRESULT ObjectTypeS([out,retval] BSTR* pObjectType)
+    [func] HRESULT GetInterfaceByName([in] BSTR interfaceName, [out,retval] IDispatch** ppInterface)
+    [func] HRESULT GetParameters([out,retval] IParameterContainer** ppParameterContainer)
+    [propget] HRESULT UniqueId([out,retval] GUID* pUniqueId)
+    [propget] HRESULT UniqueIdS([out,retval] BSTR* pUniqueId)
+    [propget] HRESULT Pinned([out,retval] VARIANT_BOOL* pPinned)
+    [propput] HRESULT Pinned([in] VARIANT_BOOL _)
+
+dispatch IQuantityContainer : IDispatch  {c25f8e02-57b2-41af-8e2a-93c555c7bead} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Contains([in] GUID Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT Get([in] GUID Id, [out,retval] IQuantity** ppQuantity)
+    [func] HRESULT ContainsS([in] BSTR Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetS([in] BSTR Id, [out,retval] IQuantity** ppQuantity)
+
+dispatch IQuantity : IDispatch  {060af337-d388-43dd-a1ad-5fb5c56a3564} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT HasValue([out,retval] VARIANT_BOOL* pResult)
+    [propget] HRESULT Type([out,retval] QuantityType* pType)
+    [func] HRESULT AsCount([out,retval] int* pValue)
+    [func] HRESULT AsLength([in] LengthUnit unit, [out,retval] double* pValue)
+    [func] HRESULT AsArea([in] AreaUnit unit, [out,retval] double* pValue)
+    [func] HRESULT AsVolume([in] VolumeUnit unit, [out,retval] double* pValue)
+    [func] HRESULT AsMass([in] MassUnit unit, [out,retval] double* pValue)
+    [func] HRESULT AsAngle([in] AngleUnit unit, [out,retval] double* pValue)
+    [func] HRESULT AsElevation([in] LengthUnit unit, [out,retval] double* pValue)
+    [propget] HRESULT Text([out,retval] BSTR* pText)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+
+enum QuantityType  {None} []
+    QuantityType_Unknown = 0
+    QuantityType_Count = 1
+    QuantityType_Length = 2
+    QuantityType_Area = 3
+    QuantityType_Volume = 4
+    QuantityType_Mass = 5
+    QuantityType_Angle = 6
+    QuantityType_Elevation = 7
+
+dispatch ILevel : IDispatch  {755196ef-fde0-4504-b867-662e235009c0} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Elevation([out,retval] double* pElevation)
+    [propget] HRESULT LevelName([out,retval] BSTR* pLevelName)
+    [propget] HRESULT Placement([out,retval] IPlacement3D** ppLevelPlacement)
+
+dispatch IPlacement3D : IDispatch  {7686e4a0-7b9e-46f9-8e8a-c1ef314a2c79} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Origin([out,retval] Point3D* pOrigin)
+    [propget] HRESULT AxisX([out,retval] Vector3D* pAxisX)
+    [propget] HRESULT AxisY([out,retval] Vector3D* pAxisY)
+    [propget] HRESULT AxisZ([out,retval] Vector3D* pAxisZ)
+    [func] HRESULT IsOrthogonal([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT IsNormal([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT IsLeft([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetTransformFrom([out,retval] ITransform3D** ppTransform)
+    [func] HRESULT GetTransformInto([out,retval] ITransform3D** ppTransform)
+    [func] HRESULT Move([in] Vector3D vector_)
+    [func] HRESULT Rotate([in] Vector3D axis_, [in] double angle_)
+    [func] HRESULT Transform([in] ITransform3D* pTransform)
+    [func] HRESULT GetCopy([out,retval] IPlacement3D** ppCopy)
+    [func] HRESULT Rotate2([in] Point3D axisOrigin_, [in] Vector3D axis_, [in] double angle_)
+    [propget] HRESULT Placement([out,retval] Placement3D* pPlacement3D)
+
+record Point3D  {07bf0c1c-827e-4d93-ba92-76ccddc0eb76} []
+    double X;
+    double Y;
+    double Z;
+
+record Vector3D  {51e6b05a-f970-42f6-98cf-a1ef577cf166} []
+    double X;
+    double Y;
+    double Z;
+
+dispatch ITransform3D : IDispatch  {f86896f2-82bf-4b35-a1de-c0fd8924a30b} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetElement([in] int rowIndex, [in] int columnIndex, [out,retval] double* pValue)
+    [func] HRESULT SetElement([in] int rowIndex, [in] int columnIndex, [in] double value)
+    [func] HRESULT AddTranslation([in] Vector3D* translation)
+    [func] HRESULT AddRotation([in] Vector3D* axis, [in] double angle)
+    [func] HRESULT GetCopy([out,retval] ITransform3D** ppCopy)
+    [func] HRESULT GetMultiplied([in] ITransform3D* pTransform, [out,retval] ITransform3D** ppResult)
+    [func] HRESULT TransformPoint([in] Point3D* pPoint, [out,retval] Point3D* pResult)
+    [func] HRESULT TransformVector([in] Vector3D* pVector, [out,retval] Vector3D* pResult)
+    [func] HRESULT GetInversed([out,retval] ITransform3D** inversedTransform)
+
+record Placement3D  {9071c1dd-caaf-4339-b568-4ed5f913eb91} []
+    Point3D Origin;
+    Vector3D xAxis;
+    Vector3D zAxis;
+
+dispatch IRoom : IDispatch  {b102200d-6789-4a57-a97e-16dc283cad38} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT RoomName([out,retval] BSTR* pRoomName)
+    [propget] HRESULT RoomNumber([out,retval] BSTR* pRoomNumber)
+    [propget] HRESULT MarkerPosition([out,retval] Point2D* pMarkerPosition)
+    [propget] HRESULT Automatic([out,retval] VARIANT_BOOL* pAutomatic)
+    [propget] HRESULT ControlPoint([out,retval] Point2D* pControlPoint)
+    [func] HRESULT CalculateRegion([in] Point2D roomPoint, [out,retval] IRoomRegionDescription** ppRoomRegionDescription)
+    [propput] HRESULT MarkerPosition([in] Point2D _)
+    [propput] HRESULT ControlPoint([in] Point2D _)
+
+record Point2D  {e5967a03-fb1b-4524-bc7f-c0ede4ba366c} []
+    double X;
+    double Y;
+
+dispatch IRoomRegionDescription : IDispatch  {db74facf-ac6e-44dc-8023-7b1799280a02} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetObjectId([in] int regionCurveTrackingId, [out,retval] int* pObjectId)
+    [propget] HRESULT Region([out,retval] IRegion2D** ppRegion)
+
+dispatch IRegion2D : IDispatch  {93537c3a-ef32-46c1-bfa5-8bcc5865b7aa} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetContourCount([out,retval] int* pCount)
+    [func] HRESULT GetContour([in] int index, [out,retval] ICurve2D** ppContour2D)
+    [func] HRESULT GetOuterContour([out,retval] ICurve2D** ppContour2D)
+
+dispatch ICurve2D : IDispatch  {0af85250-03b4-4de4-bd7d-42da4221dc8e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Curve2DType([out,retval] Curve2DType* pType)
+    [func] HRESULT GetCopy([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetBeginPoint([out,retval] Point2D* pPoint2D)
+    [func] HRESULT GetEndPoint([out,retval] Point2D* pPoint2D)
+    [func] HRESULT GetPointOn([in] double param, [out,retval] Point2D* pPoint2D)
+    [propget] HRESULT MinParameter([out,retval] double* pParam)
+    [propget] HRESULT MaxParameter([out,retval] double* pParam)
+    [func] HRESULT GetLength([out,retval] double* pLength)
+    [func] HRESULT GetGabarit([out] Point2D* p1, [out] Point2D* p2)
+    [func] HRESULT IsClosed([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetParameterAtDistance([in] double startT, [in] double distance, [in] int direction, [out,retval] double* pResultT)
+    [func] HRESULT GetTrimmed([in] double t1, [in] double t2, [in] int sense, [out,retval] ICurve2D** ppTrimmedCurve)
+    [func] HRESULT PointProjection([in] Point2D point, [out,retval] double* pResultT)
+    [func] HRESULT GetInterfaceByName([in] BSTR interfaceName, [out,retval] IDispatch** ppInterface)
+    [func] HRESULT GetTransformed([in] ITransform2D* pTransfrom, [out,retval] ICurve2D** ppTransformedCurve)
+    [func] HRESULT CreateCurve3D([in] IPlacement3D* pPlacement, [out,retval] ICurve3D** ppCurve)
+    [func] HRESULT GetOffseted([in] double offset, [out,retval] ICurve2D** ppOffsetedCurve)
+    [propget] HRESULT TrackingId([out,retval] int* pId)
+
+enum Curve2DType  {None} []
+    Curve2DType_Undefined = 0
+    Curve2DType_LineSegment = 1
+    Curve2DType_Arc = 2
+    Curve2DType_PolyCurve = 3
+
+dispatch ITransform2D : IDispatch  {0b6b049f-f697-4c39-8620-39444d79b078} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetElement([in] int rowIndex, [in] int columnIndex, [out,retval] double* pValue)
+    [func] HRESULT SetElement([in] int rowIndex, [in] int columnIndex, [in] double value)
+    [func] HRESULT AddTranslation([in] Vector2D translation)
+    [func] HRESULT AddRotation([in] Point2D pivot, [in] double angle)
+    [func] HRESULT GetCopy([out,retval] ITransform2D** ppCopy)
+    [func] HRESULT TransformPoint([in] Point2D* pPoint, [out,retval] Point2D* pResult)
+    [func] HRESULT TransformVector([in] Vector2D* pVector, [out,retval] Vector2D* pResult)
+    [func] HRESULT CreateTransform3D([out,retval] ITransform3D** ppTransform3D)
+    [func] HRESULT GetInversed([out,retval] ITransform2D** inversedTransform)
+
+record Vector2D  {2ac6a2af-5b07-4e44-bba1-8218901c178f} []
+    double X;
+    double Y;
+
+dispatch ICurve3D : IDispatch  {7302ebae-6e39-4831-8b56-7b79ba6c5c8e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Curve3DType([out,retval] Curve3DType* pType)
+    [func] HRESULT GetCopy([out,retval] ICurve3D** ppCurve3D)
+    [func] HRESULT GetBeginPoint([out,retval] Point3D* pPoint3D)
+    [func] HRESULT GetEndPoint([out,retval] Point3D* pPoint3D)
+    [func] HRESULT GetPointOn([in] double param, [out,retval] Point3D* pPoint3D)
+    [propget] HRESULT MinParameter([out,retval] double* pParam)
+    [propget] HRESULT MaxParameter([out,retval] double* pParam)
+    [func] HRESULT GetLength([out,retval] double* pLength)
+    [func] HRESULT GetGabarit([out,retval] Cube* pCube)
+    [func] HRESULT IsClosed([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetParameterAtDistance([in] double startT, [in] double distance, [in] int direction, [out,retval] double* pResultT)
+    [func] HRESULT GetTrimmed([in] double t1, [in] double t2, [in] int sense, [out,retval] ICurve3D** ppTrimmedCurve)
+    [func] HRESULT PointProjection([in] Point3D* point, [out,retval] double* pResultT)
+    [func] HRESULT GetInterfaceByName([in] BSTR interfaceName, [out,retval] IDispatch** ppInterface)
+    [func] HRESULT GetTransformed([in] ITransform3D* pTransfrom, [out,retval] ICurve3D** ppTransformedCurve)
+    [func] HRESULT GetOffseted([in] Vector3D* pOffset, [out,retval] ICurve3D** ppOffsetCurve)
+    [propget] HRESULT TrackingId([out,retval] int* pId)
+
+enum Curve3DType  {None} []
+    Curve3DType_Undefined = 0
+    Curve3DType_LineSegment = 1
+    Curve3DType_Arc = 2
+    Curve3DType_PolyCurve = 3
+
+record Cube  {765bfee8-b4b5-4509-805a-3da099c20115} []
+    Point3D MIN;
+    Point3D MAX;
+
+dispatch IEntityWithPorts : IDispatch  {b2cce71a-fb49-406c-92cc-3b6782988bab} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT GetByIndex([in] int index, [out,retval] IPort** ppPort)
+
+dispatch IPort : IDispatch  {35d49f52-2be4-4f7b-960f-79fd1b64a28b} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT FlowDirection([out,retval] FlowDirectionType* pType)
+    [propget] HRESULT AvailableSystemCategories([out,retval] SAFEARRAY(int)* ppCategories)
+    [propget] HRESULT PortConnectionParams([out,retval] IDispatch** ppParams)
+    [func] HRESULT HasConnectionWithRoute([out,retval] VARIANT_BOOL* pConnected)
+    [func] HRESULT ConnectedRouteId([out,retval] int* pId)
+    [propget] HRESULT LocalPlacement([out,retval] Placement3D* pPlacement3D)
+    [propget] HRESULT PortRole([out,retval] PortRole* pRole)
+    [propget] HRESULT GlobalPlacement([out,retval] Placement3D* pPlacement3D)
+
+enum FlowDirectionType  {None} []
+    FlowDirectionType_Inlet = 0
+    FlowDirectionType_Outlet = 1
+    FlowDirectionType_InletAndOutlet = 2
+    FlowDirectionType_Undefined = 3
+
+enum PortRole  {None} []
+    PortRole_EndPort = 0
+    PortRole_TransitPort = 1
+
+dispatch IObjectWithMaterial : IDispatch  {e14d80b2-00c9-41f3-92d7-879bff6cf0d0} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT MaterialId([out,retval] int* pMaterialId)
+    [func] HRESULT HasMaterial([out,retval] VARIANT_BOOL* pResult)
+
+dispatch IObjectWithLayeredMaterial : IDispatch  {c1f50bf7-da6e-430a-a1da-6f7eac914bca} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetLayeredMaterialIdGroupPair([out,retval] LayeredMaterialIdGroupPair* pLayeredMaterialGroupIdPair)
+    [func] HRESULT HasLayeredMaterial([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetLayers([out,retval] ILayerCollection** ppLayerCollection)
+    [propget] HRESULT LayeredMaterialId([out,retval] int* pLayeredMaterialId)
+
+alias LayeredMaterialIdGroupPair : __MIDL___MIDL_itf_RengaCOMAPI_0002_0237_0001  {None} []
+
+record __MIDL___MIDL_itf_RengaCOMAPI_0002_0237_0001  {None} []
+    int Id;
+    LayeredMaterialGroup Group;
+
+enum LayeredMaterialGroup  {None} []
+    LayeredMaterialGroup_Undefined = 0
+    LayeredMaterialGroup_Wall = 1
+    LayeredMaterialGroup_Floor = 2
+    LayeredMaterialGroup_Roof = 3
+    LayeredMaterialGroup_Insulation = 4
+
+dispatch ILayerCollection : IDispatch  {c1c6924e-6b1b-4626-a392-2151e1dce223} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] ILayer** ppLayer)
+
+dispatch ILayer : IDispatch  {b8cfc5c9-1de8-4a98-9084-107793849c9f} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT MaterialId([out,retval] int* pMaterialId)
+    [func] HRESULT GetQuantities([out,retval] IQuantityContainer** ppQuantityContainer)
+
+dispatch ILevelObject : IDispatch  {952b2e3a-0aee-4744-9587-ff2c6bb1b388} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT LevelId([out,retval] int* pLevelId)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [propget] HRESULT PlacementElevation([out,retval] double* pElevation)
+    [propget] HRESULT ElevationAboveLevel([out,retval] double* pElevation)
+    [func] HRESULT GetPlacement([out,retval] IPlacement3D** pPlacement)
+    [func] HRESULT SetPlacement([in] IPlacement3D* pPlacement)
+
+dispatch IObjectWithLink : IDispatch  {394ceca1-63b0-4438-a3fd-da8cc5d23043} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT LinkId([out,retval] int* pResourceId)
+    [propget] HRESULT LinkType([out,retval] GUID* pTypeId)
+
+dispatch IObjectWithMark : IDispatch  {8205a058-1bbd-4452-910b-a1d88c0ceb97} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Mark([out,retval] BSTR* pMark)
+
+dispatch IObjectWithInsulation : IDispatch  {2e79e830-0706-4086-8392-3a93c5aea873} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Insulation([out,retval] IEntity** pInsulation)
+
+dispatch IEntity : IDispatch  {014033f6-309e-4b26-8f33-aefa157058dd} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT UniqueId([out,retval] GUID* pUniqueId)
+    [propget] HRESULT UniqueIdS([out,retval] BSTR* pUniqueId)
+    [propget] HRESULT TypeId([out,retval] GUID* pTypeId)
+    [propget] HRESULT TypeIdS([out,retval] BSTR* pTypeId)
+    [func] HRESULT GetInterfaceByName([in] BSTR interfaceName, [out,retval] IDispatch** ppInterface)
+
+dispatch IObjectReinforcementModel : IDispatch  {740ac9a9-5712-486e-b2b5-e3e3b88a6590} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetRebarUsages([out,retval] IRebarUsageCollection** ppRebarUsageCollection)
+    [func] HRESULT GetReinforcementUnitUsages([out,retval] IReinforcementUnitUsageCollection** ppReinforcementUnitUsageCollection)
+
+dispatch IRebarUsageCollection : IDispatch  {edc0687a-fed9-4f83-a123-9e1a7af0b44e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] IRebarUsage** ppRebarUsage)
+
+dispatch IRebarUsage : IDispatch  {2f9b4d51-d10e-4d30-87b6-7ac577dc2ab9} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT StyleId([out,retval] int* pId)
+    [func] HRESULT GetQuantities([out,retval] IQuantityContainer** ppQuantityContainer)
+    [func] HRESULT GetRebarGeometry([out,retval] ICurve3D** ppGeometry)
+    [func] HRESULT GetPlacements([out,retval] IPlacement3DCollection** ppPlacements)
+
+dispatch IPlacement3DCollection : IDispatch  {85eeb5ac-352b-46f4-b5ed-9f21b6a5a4c9} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] IPlacement3D** ppPlacement)
+
+dispatch IReinforcementUnitUsageCollection : IDispatch  {8404f3b7-477d-4deb-a411-3019821d1680} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] IReinforcementUnitUsage** ppReinforcementUnitUsage)
+
+dispatch IReinforcementUnitUsage : IDispatch  {973e3683-41f1-41a6-b690-e67ba4315b68} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT StyleId([out,retval] int* pReinforcementUnitStyleId)
+    [func] HRESULT GetQuantities([out,retval] IQuantityContainer** ppQuantityContainer)
+    [func] HRESULT GetPlacements([out,retval] IPlacement3DCollection** ppPlacements)
+
+dispatch IRichTextDocument : IDispatch  {d1a3c557-a785-4863-92bb-4c3db1cc5e14} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ParagraphCount([out,retval] int* pCount)
+    [func] HRESULT GetParagraph([in] int index, [out,retval] IRichTextParagraph** ppParagraph)
+    [func] HRESULT InsertParagraph([in] int index, [in] SAFEARRAY(RichTextToken) data, [out,retval] IRichTextParagraph** ppParagraph)
+    [func] HRESULT AppendParagraph([in] SAFEARRAY(RichTextToken) data, [out,retval] IRichTextParagraph** ppParagraph)
+    [func] HRESULT PrependParagraph([in] SAFEARRAY(RichTextToken) data, [out,retval] IRichTextParagraph** ppParagraph)
+    [func] HRESULT RemoveParagraph([in] int index)
+
+dispatch IRichTextParagraph : IDispatch  {f10116fc-7a17-42ff-ad50-447e120b95de} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT TokenCount([out,retval] int* pCount)
+    [func] HRESULT GetToken([in] int index, [out,retval] RichTextToken* pToken)
+    [func] HRESULT InsertToken([in] int index, [in] RichTextToken token)
+    [func] HRESULT AppendToken([in] RichTextToken token)
+    [func] HRESULT PrependToken([in] RichTextToken token)
+    [func] HRESULT RemoveToken([in] int index)
+
+record RichTextToken  {21516436-cea5-4760-b2df-7d91070ff55c} []
+    BSTR Text;
+    BSTR FontFamily;
+    float FontCapSize;
+    Color FontColor;
+    FontStyle FontStyle;
+
+record Color  {27dd5096-d0cb-47ca-affc-c564478bbf53} []
+    unsigned short Red;
+    unsigned short Green;
+    unsigned short Blue;
+    unsigned short Alpha;
+
+record FontStyle  {46745f8f-2d3e-4bbc-987c-807315555085} []
+    char Bold;
+    char Italic;
+    char Underline;
+
+dispatch ITextObject : IDispatch  {08318a1b-6eee-47b1-98af-e7611cc2873e} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetRichTextDocument([out,retval] IRichTextDocument** ppDocument)
+    [propget] HRESULT BoundRect([out,retval] Rect* pRect)
+    [propput] HRESULT BoundRect([in] Rect _)
+
+record Rect  {ee43dc1d-c416-42d8-b4ae-8d2c18d09bd2} []
+    double Top;
+    double Bottom;
+    double Left;
+    double Right;
+
+dispatch IBaseline2DObject : IDispatch  {c5d27be1-9a4c-4a9d-b114-c1f2eccc1986} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetBaseline([out,retval] ICurve2D** ppBaseline)
+    [func] HRESULT SetBaseline([in] ICurve2D* pBaseline)
+    [func] HRESULT GetBaselineInCS([in] Placement2D Placement2D, [out,retval] ICurve2D** ppBaselineInCS)
+    [func] HRESULT SetBaselineInCS([in] Placement2D Placement2D, [in] ICurve2D* pBaselineInCS)
+
+record Placement2D  {25a8d6c4-5460-49ce-bba6-1d013d5a38dc} []
+    Point2D Origin;
+    Vector2D xAxis;
+
+dispatch IPlacement2DObject : IDispatch  {9843b29a-142b-4481-b938-6439437a0de1} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetPlacement([out,retval] IPlacement2D** ppPlacement)
+    [func] HRESULT SetPlacement([in] IPlacement2D* pPlacement)
+
+dispatch IPlacement2D : IDispatch  {80183df8-fbc0-4403-a822-8b04447cdebe} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Origin([out,retval] Point2D* pOrigin)
+    [propget] HRESULT AxisX([out,retval] Vector2D* pAxisX)
+    [propget] HRESULT AxisY([out,retval] Vector2D* pAxisY)
+    [func] HRESULT IsOrthogonal([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT IsNormal([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT IsLeft([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetTransformFrom([out,retval] ITransform2D** ppTransform)
+    [func] HRESULT GetTransformInto([out,retval] ITransform2D** ppTransform)
+    [func] HRESULT GetCopy([out,retval] IPlacement2D** ppCopy)
+    [propget] HRESULT Placement([out,retval] Placement2D* pPlacement2D)
+    [func] HRESULT Move([in] Vector2D vector_)
+    [func] HRESULT Rotate([in] Point2D point_, [in] double angle_)
+    [func] HRESULT Transform([in] ITransform2D* pTransform)
+
+dispatch IBaseline3DObject : IDispatch  {7fe2a5dc-c313-4734-89af-6cc781f7b403} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetBaseline([out,retval] ICurve3D** ppBaseline)
+    [func] HRESULT SetBaseline([in] ICurve3D* pBaseline)
+    [func] HRESULT GetBaselineInCS([in] Placement3D Placement3D, [out,retval] ICurve3D** ppBaselineInCS)
+    [func] HRESULT SetBaselineInCS([in] Placement3D Placement3D, [in] ICurve3D* pBaselineInCS)
+
+dispatch IHostObject : IDispatch  {e32b8575-cb47-4a54-aa69-5537fc68efa4} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetDependentObjectIds([out,retval] SAFEARRAY(int)* pIds)
+
+dispatch IRectBoundedObject : IDispatch  {92762705-fba5-47d3-a731-3fa1edb1c077} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT BoundRect([out,retval] Rect* pRect)
+    [propput] HRESULT BoundRect([in] Rect _)
+    [func] HRESULT GetContentPlacement([out,retval] IPlacement2D** ppContentPlacement)
+    [func] HRESULT SetContentPlacement([in] IPlacement2D* pPlacement)
+    [func] HRESULT FitBoundsToContent([in] double inset)
+    [propget] HRESULT HasContent([out,retval] VARIANT_BOOL* HasContent)
+
+dispatch IGrid : IDispatch  {00373307-761c-41df-853b-de18750905f8} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT TriangleCount([out,retval] int* pCount)
+    [func] HRESULT GetTriangle([in] int index, [out,retval] Triangle* pTriangle)
+    [propget] HRESULT VertexCount([out,retval] int* pCount)
+    [func] HRESULT GetVertex([in] int index, [out,retval] FloatPoint3D* pPoint)
+    [propget] HRESULT NormalCount([out,retval] int* pCount)
+    [func] HRESULT GetNormal([in] int index, [out,retval] FloatVector3D* pVector)
+    [propget] HRESULT TextureCoordinateCount([out,retval] int* pCount)
+    [func] HRESULT GetTextureCoordinate([in] int index, [out,retval] FloatPoint2D* pPoint)
+    [propget] HRESULT GridType([out,retval] int* pGridType)
+    [propget] HRESULT DoubleSided([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetTriangleComponents([in] int index, [out] unsigned int* pTriangleV0, [out] unsigned int* pTriangleV1, [out] unsigned int* pTriangleV2)
+    [func] HRESULT GetVertexComponents([in] int index, [out] float* pX, [out] float* pY, [out] float* pZ)
+    [func] HRESULT GetNormalComponents([in] int index, [out] float* pX, [out] float* pY, [out] float* pZ)
+    [func] HRESULT GetTextureCoordinateComponents([in] int index, [out] float* pX, [out] float* pY)
+
+record Triangle  {0186330b-2650-4bb3-8590-7b62e1676c60} []
+    unsigned int V0;
+    unsigned int V1;
+    unsigned int V2;
+
+record FloatPoint3D  {4aac2bb0-ed4a-4018-a267-13ffc06914d7} []
+    float X;
+    float Y;
+    float Z;
+
+record FloatVector3D  {d1ae4940-aee2-44a2-b266-d57d895df4ad} []
+    float X;
+    float Y;
+    float Z;
+
+record FloatPoint2D  {8aa7f525-44a9-4586-89f5-b3e71346122f} []
+    float X;
+    float Y;
+
+dispatch IMesh : IDispatch  {ece43445-ac1c-441e-980c-187e6a033deb} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT GridCount([out,retval] int* pCount)
+    [func] HRESULT GetGrid([in] int index, [out,retval] IGrid** ppGrid)
+    [propget] HRESULT MeshType([out,retval] GUID* pMeshType)
+    [propget] HRESULT MeshTypeS([out,retval] BSTR* pMeshType)
+
+dispatch IExportedObject3D : IDispatch  {081f31cb-f579-4586-9c4f-5b110fe129d2} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ModelObjectId([out,retval] int* pId)
+    [propget] HRESULT MeshCount([out,retval] int* pCount)
+    [func] HRESULT GetMesh([in] int index, [out,retval] IMesh** ppMesh)
+    [propget] HRESULT ModelObjectType([out,retval] GUID* pType)
+    [propget] HRESULT ModelObjectTypeS([out,retval] BSTR* pType)
+
+dispatch IExportedObject3DCollection : IDispatch  {4ac64470-f1e9-407d-8504-0d464dc6d9eb} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Get([in] int index, [out,retval] IExportedObject3D** ppExportedObject3D)
+    [propget] HRESULT Count([out,retval] int* pCount)
+
+dispatch IGridWithMaterialCollection : IDispatch  {3c921661-5fd2-4c1c-9a10-818e926d53a0} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Get([in] int index, [out,retval] IGridWithMaterial** ppGridWithMaterial)
+    [propget] HRESULT Count([out,retval] int* pCount)
+
+dispatch IGridWithMaterial : IDispatch  {a91bd6bc-8202-4f1c-9ecc-49bb37a65f09} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Grid([out,retval] IGrid** pGrid)
+    [propget] HRESULT Material([out,retval] IGridMaterial** pMaterial)
+
+dispatch IGridMaterial : IDispatch  {1a1c2173-0499-4af9-9aff-a88a8cdbe74e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Color([out,retval] Color* pColor)
+    [func] HRESULT GetColorComponents([out] unsigned short* pRed, [out] unsigned short* pGreen, [out] unsigned short* pBlue, [out] unsigned short* pAlpha)
+
+dispatch IDataExporter : IDispatch  {02b96194-9d80-4afc-9b63-755f93c0aa52} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetObjects3D([out,retval] IExportedObject3DCollection** ppExportedObject3DCollection)
+    [func] HRESULT GetGrids([out,retval] IGridWithMaterialCollection** ppGridWithMaterialCollection)
+
+dispatch IMaterial : IDispatch  {8f863f53-7d7b-47ff-b075-f048380c291e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Density([out,retval] double* pDensity)
+    [propget] HRESULT Color([out,retval] Color* pColor)
+
+dispatch ILayeredMaterial : IDispatch  {0fa22f3e-2ab4-43a7-b122-3b59db4fed92} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIdGroupPair([out,retval] LayeredMaterialIdGroupPair* pIdGroupPair)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Layers([out,retval] IMaterialLayerCollection** ppMaterialLayerCollection)
+    [func] HRESULT GetBaseLayer([out,retval] IMaterialLayer** pMaterialLayer)
+    [propget] HRESULT BaseLayerIndex([out,retval] int* pIndex)
+    [propget] HRESULT Id([out,retval] int* pId)
+
+dispatch IMaterialLayerCollection : IDispatch  {0a71fa66-bf5c-46d3-93d0-19ef14e0e324} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Get([in] int index, [out,retval] IMaterialLayer** ppMaterialLayer)
+    [propget] HRESULT Count([out,retval] int* pCount)
+
+dispatch IMaterialLayer : IDispatch  {80ab5211-ed65-4eb7-a52b-773882dc4f55} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Thickness([out,retval] double* pThickness)
+    [propget] HRESULT Material([out,retval] IMaterial** ppMaterial)
+
+dispatch IMaterialManager : IDispatch  {8e56b3d1-52e6-4f48-89cd-a470ae11b6cc} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetMaterial([in] int MaterialId, [out,retval] IMaterial** ppMaterial)
+
+dispatch ILayeredMaterialManager : IDispatch  {5ca53bea-81dd-460c-9b37-bb352dd6a786} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetLayeredMaterialByIdGroupPair([in] LayeredMaterialIdGroupPair LayeredMaterialIdGroupPair, [out,retval] ILayeredMaterial** ppLayeredMaterial)
+    [func] HRESULT GetLayeredMaterial([in] int Id, [out,retval] ILayeredMaterial** pLayeredMaterial)
+
+dispatch ICamera3D : IDispatch  {142b12f1-a634-4438-af46-2f4bac125641} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Position([out,retval] FloatPoint3D* pPoint)
+    [propget] HRESULT FocusPoint([out,retval] FloatPoint3D* pPoint)
+    [propget] HRESULT FovHorizontal([out,retval] double* pValue)
+    [propget] HRESULT FovVertical([out,retval] double* pValue)
+    [func] HRESULT LookAt([in] FloatPoint3D focusPoint_, [in] FloatPoint3D position_, [in] FloatVector3D upVector_)
+    [propget] HRESULT UpVector([out,retval] FloatVector3D* pVector)
+    [propput] HRESULT Projection([in] CameraProjection _)
+    [propget] HRESULT Projection([out,retval] CameraProjection* pCameraProjection)
+    [func] HRESULT LookAtAnimated([in] FloatPoint3D focusPoint_, [in] FloatPoint3D position_, [in] FloatVector3D upVector_)
+    [func] HRESULT LookAtSelectedObjects([in] CameraOrientation CameraOrientation)
+    [func] HRESULT LookAtSelectedObjectsAnimated([in] CameraOrientation CameraOrientation)
+
+enum CameraProjection  {None} []
+    CameraProjection_Perspective = 0
+    CameraProjection_Parallel = 1
+
+enum CameraOrientation  {None} []
+    CameraOrientation_Top = 0
+    CameraOrientation_Bottom = 1
+    CameraOrientation_Front = 2
+    CameraOrientation_Back = 3
+    CameraOrientation_Left = 4
+    CameraOrientation_Right = 5
+    CameraOrientation_TopFront = 6
+    CameraOrientation_TopBack = 7
+    CameraOrientation_TopLeft = 8
+    CameraOrientation_TopRight = 9
+    CameraOrientation_BottomFront = 10
+    CameraOrientation_BottomBack = 11
+    CameraOrientation_BottomLeft = 12
+    CameraOrientation_BottomRight = 13
+    CameraOrientation_FrontLeft = 14
+    CameraOrientation_FrontRight = 15
+    CameraOrientation_BackLeft = 16
+    CameraOrientation_BackRight = 17
+    CameraOrientation_TopFrontLeft = 18
+    CameraOrientation_TopFrontRight = 19
+    CameraOrientation_TopBackLeft = 20
+    CameraOrientation_TopBackRight = 21
+    CameraOrientation_BottomFrontLeft = 22
+    CameraOrientation_BottomFrontRight = 23
+    CameraOrientation_BottomBackLeft = 24
+    CameraOrientation_BottomBackRight = 25
+
+dispatch IProject : IDispatch  {c6f88e0e-91e3-45df-82d8-01fb601b9c1e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT FilePath([out,retval] BSTR* pFilePath)
+    [func] HRESULT HasFile([out,retval] VARIANT_BOOL* pResult)
+    [propget] HRESULT Model([out,retval] IModel** ppModel)
+    [propget] HRESULT PropertyManager([out,retval] IPropertyManager** ppPropertyManager)
+    [propget] HRESULT MaterialManager([out,retval] IMaterialManager** ppMaterialManager)
+    [propget] HRESULT LayeredMaterialManager([out,retval] ILayeredMaterialManager** ppLayeredMaterialManager)
+    [propget] HRESULT DataExporter([out,retval] IDataExporter** ppDataExporter)
+    [propget] HRESULT ReinforcementUnitStyleManager([out,retval] IReinforcementUnitStyleManager** ppReinforcementUnitStyleManager)
+    [propget] HRESULT ProjectType([out,retval] ProjectType* pProjectType)
+    [propget] HRESULT Drawings([out,retval] IDrawingCollection** ppCollection)
+    [func] HRESULT HasUnsavedChanges([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT Save([out,retval] int* pResult)
+    [func] HRESULT SaveAs([in] BSTR FilePath, [in] ProjectType ProjectType, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT ExportToIfc([in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [propget] HRESULT ProfileDescriptionManager([out,retval] IProfileDescriptionManager** ppProfileDescriptionManager)
+    [propget] HRESULT BeamStyleManager([out,retval] IBeamStyleManager** ppBeamStyleManager)
+    [propget] HRESULT ColumnStyleManager([out,retval] IColumnStyleManager** ppColumnStyleManager)
+    [func] HRESULT ExportToCsv([in] BSTR folderPath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT ExportDrawingsToPdf([in] SAFEARRAY(GUID) drawingIds, [in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [propget] HRESULT SystemStyleManager([out,retval] ISystemStyleManager** ppSystemStyleManager)
+    [propget] HRESULT PlumbingFixtureStyleManager([out,retval] IPlumbingFixtureStyleManager** ppPlumbingFixtureStyleManager)
+    [propget] HRESULT EquipmentStyleManager([out,retval] IEquipmentStyleManager** ppEquipmentStyleManager)
+    [func] HRESULT ExportToIfc2([in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [in] IIfcExportSettings* pIfcExportSettings, [out,retval] int* pResult)
+    [propget] HRESULT ProjectInfo([out,retval] IProjectInfo** ppProjectInfo)
+    [propget] HRESULT BuildingInfo([out,retval] IBuildingInfo** ppBuildingInfo)
+    [propget] HRESULT SiteInfo([out,retval] ISiteInfo** ppSiteInfo)
+    [propget] HRESULT PipeAccessoryStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PipeStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PipeFittingStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT MechanicalEquipmentStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DuctStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DuctFittingStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DuctAccessoryStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT LightingFixtureStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT WiringAccessoryStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ElectricDistributionBoardStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ElectricalConductorStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ElectricalCircuitLineStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT SystemStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PlumbingFixtureStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT EquipmentStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT Assemblies([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT ExportDrawingsToPdfS([in] SAFEARRAY(BSTR) drawingIds, [in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT ExportDrawingsToOpenXpsS([in] SAFEARRAY(BSTR) drawingIds, [in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [propget] HRESULT Drawings2([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ElementStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT BeamStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ColumnStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PlateStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT Materials([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT WindowStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DoorStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT LayeredMaterials([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT Profiles([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT CreateOperation([out,retval] IOperation** ppOperation)
+    [propget] HRESULT Topics([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT LayoutStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PageFormatStyles([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT GetEntityNumberInTopic([in] GUID entityId, [out,retval] int* pResult)
+    [func] HRESULT GetEntityNumberInTopicS([in] BSTR entityId, [out,retval] int* pResult)
+    [propget] HRESULT JournalPath([out,retval] BSTR* pJournalPath)
+    [func] HRESULT HasActiveOperation([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT CreateOperationWithUndo([in] GUID modelId, [out,retval] IOperation** ppOperation)
+    [func] HRESULT GetUndoStack([in] GUID modelId, [out,retval] IUndoStack** ppUndoStack)
+    [propget] HRESULT DuctAccessoryCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PipeAccessoryCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DuctFittingCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PipeFittingCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT MechanicalEquipmentCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT EquipmentCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT PlumbingFixtureCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ElectricDistributionBoardCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT WiringAccessoryCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT LightingFixtureCategories([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT HoleStyles([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT ImportCategory([in] GUID entityTypeId, [in] BSTR FilePath, [out,retval] IEntity** ppResult)
+    [func] HRESULT ImportCategoryS([in] BSTR entityTypeId, [in] BSTR FilePath, [out,retval] IEntity** ppResult)
+    [propget] HRESULT ReinforcementStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ReinforcementUnitStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT RebarStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ReinforcementGrades([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT ExportObjectsToIFC([in] BSTR FilePath, [in] SAFEARRAY(int) objectToExportIds, [in] VARIANT_BOOL overwrite, [in] IIfcExportSettings* pIfcExportSettings, [out,retval] int* pResult)
+    [propget] HRESULT ReinforcementUnitStyleTemplates([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT StartOperation([out,retval] IOperation** ppOperation)
+    [func] HRESULT StartOperationWithUndo([in] GUID modelId, [out,retval] IOperation** ppOperation)
+    [propget] HRESULT ImageLinks([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT ModelLinks([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DrawingLinks([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT Scales([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT WallReinforcementStyleTemplates([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT FloorReinforcementStyleTemplates([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT IsolatedFoundationReinforcementStyleTemplates([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT EngineeringObjectConnector([out,retval] IEngineeringObjectConnector** ppEngineeringObjectConnector)
+    [propget] HRESULT IfcLinks([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT UpdateCategory([in] GUID categoryUniqueId, [in] BSTR FilePath, [out,retval] VARIANT_BOOL* pResult)
+    [propget] HRESULT Filters([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT DisplayStyles([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT Tables([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT Schedules([out,retval] IEntityCollection** ppCollection)
+    [propget] HRESULT LegendStyles([out,retval] IEntityCollection** ppCollection)
+    [func] HRESULT Publish([out,retval] PublishResult* PublishResult)
+    [func] HRESULT Synchronize([out,retval] SynchronizeResult* SynchronizeResult)
+    [propget] HRESULT Shared([out,retval] VARIANT_BOOL* Shared)
+
+dispatch IModel : IDispatch  {6321612c-d9b0-409e-b1ac-210d1b3ed3fc} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetObjects([out,retval] IModelObjectCollection** ppModelObjectCollection)
+    [func] HRESULT CreateOperation([out,retval] IOperation** ppOperation)
+    [func] HRESULT GetIdFromUniqueId([in] GUID uniqueId_, [out,retval] int* id_)
+    [func] HRESULT GetIdFromUniqueIdS([in] BSTR uniqueId_, [out,retval] int* id_)
+    [func] HRESULT GetUniqueIdFromId([in] int id_, [out,retval] GUID* uniqueId_)
+    [func] HRESULT GetUniqueIdFromIdS([in] int id_, [out,retval] BSTR* uniqueId_)
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [func] HRESULT CreateNewEntityArgs([out,retval] INewEntityArgs** ppArgs)
+    [func] HRESULT CreateObject([in] INewEntityArgs* pArgs, [out,retval] IModelObject** ppModelObject)
+    [func] HRESULT DeleteObjectById([in] int id_)
+    [func] HRESULT DeleteObjectByUniqueId([in] GUID uniqueId_)
+    [func] HRESULT DeleteObjectByUniqueIdS([in] BSTR uniqueId_)
+    [func] HRESULT GetBoundingBox([out,retval] Cube* pCube)
+
+dispatch IModelObjectCollection : IDispatch  {0937437d-07dc-47ac-baae-8dc0cf3f19d7} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT GetByIndex([in] int index, [out,retval] IModelObject** ppModelObject)
+    [func] HRESULT GetById([in] int Id, [out,retval] IModelObject** ppModelObject)
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT GetByUniqueId([in] GUID Id, [out,retval] IModelObject** ppEntity)
+
+dispatch INewEntityArgs : IDispatch  {45526125-e2cb-4097-be1a-67d31a3a9646} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT TypeId([out,retval] GUID* pTypeId)
+    [propput] HRESULT TypeId([in] GUID _)
+    [propget] HRESULT CategoryId([out,retval] int* pCategoryId)
+    [propput] HRESULT CategoryId([in] int _)
+    [propget] HRESULT HostObjectId([out,retval] int* pHostObjectId)
+    [propput] HRESULT HostObjectId([in] int _)
+    [propget] HRESULT Placement3D([out,retval] Placement3D* pPlacement3D)
+    [propput] HRESULT Placement3D([in] Placement3D _)
+    [propget] HRESULT TypeIdS([out,retval] BSTR* pTypeId)
+    [propput] HRESULT TypeIdS([in] BSTR _)
+    [propget] HRESULT Placement2D([out,retval] Placement2D* pPlacement2D)
+    [propput] HRESULT Placement2D([in] Placement2D _)
+    [propget] HRESULT StyleId([out,retval] int* StyleId)
+    [propput] HRESULT StyleId([in] int _)
+    [propget] HRESULT FilePath([out,retval] BSTR* pPath)
+    [propput] HRESULT FilePath([in] BSTR _)
+
+dispatch IReinforcementUnitStyleManager : IDispatch  {e8a39aa8-eb26-4c6f-8777-d1fcf59c05c3} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetRebarStyle([in] int rebarStyleId, [out,retval] IRebarStyle** ppRebarStyle)
+    [func] HRESULT GetRebarStyleIds([out,retval] SAFEARRAY(int)* pRebarStyleIds)
+    [func] HRESULT RebarStyleExists([in] int rebarStyleId, [out,retval] VARIANT_BOOL* pExists)
+    [func] HRESULT GetUnitStyle([in] int reinforcementUnitStyleId, [out,retval] IReinforcementUnitStyle** ppReinforcementUnitStyle)
+    [func] HRESULT UnitStyleExists([in] int reinforcementUnitStyleId, [out,retval] VARIANT_BOOL* pExists)
+    [func] HRESULT GetReinforcementUnitStyleIds([out,retval] SAFEARRAY(int)* pUnitStyleIds)
+
+dispatch IRebarStyle : IDispatch  {dcbd4ccb-e29b-4d86-87ea-4f8c4a667f24} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT GradeName([out,retval] BSTR* pGradeName)
+    [propget] HRESULT Diameter([out,retval] double* pDiameter)
+    [propget] HRESULT MaterialId([out,retval] int* pMaterialId)
+    [propget] HRESULT GradeTensileStrength([out,retval] double* pGradeTensileStrength)
+
+dispatch IReinforcementUnitStyle : IDispatch  {256f3705-30f3-4043-bd2d-d3bda77f70a7} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [func] HRESULT GetRebarUsages([out,retval] IRebarUsageCollection** ppRebarUsageCollection)
+    [propget] HRESULT UnitType([out,retval] ReinforcementUnitType* pReinforcementUnitType)
+
+enum ReinforcementUnitType  {None} []
+    ReinforcementUnitType_Undefined = 0
+    ReinforcementUnitType_Mesh = 1
+    ReinforcementUnitType_Cage = 2
+
+enum ProjectType  {None} []
+    ProjectType_Project = 0
+    ProjectType_Template = 1
+
+dispatch IDrawingCollection : IDispatch  {2edda574-0bd3-4f87-960c-edffb091a0e4} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] IDrawing** ppDrawing)
+
+dispatch IDrawing : IDispatch  {1535e672-26e0-4315-8c65-a7dd9d447921} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [func] HRESULT ExportToDxf([in] BSTR FilePath, [in] AutocadVersion AutocadVersion, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT ExportToDwg([in] BSTR FilePath, [in] AutocadVersion AutocadVersion, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [propget] HRESULT Id([out,retval] GUID* pId)
+    [propget] HRESULT IdS([out,retval] BSTR* pId)
+    [func] HRESULT ExportToPdf([in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT ExportToOpenXps([in] BSTR FilePath, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [propget] HRESULT TitleBlockInstanceCount([out,retval] int* pCount)
+    [func] HRESULT GetTitleBlockInstance([in] int index, [out,retval] ITitleBlockInstance** ppTitleBlockInstance)
+    [func] HRESULT CreateDwgDxfExportSettings([out,retval] IDwgDxfExportSettings** ppDwgDxfExportSettings)
+    [func] HRESULT ExportToDxf2([in] BSTR FilePath, [in] AutocadVersion AutocadVersion, [in] IDwgDxfExportSettings* pDwgDxfExportSettings, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT ExportToDwg2([in] BSTR FilePath, [in] AutocadVersion AutocadVersion, [in] IDwgDxfExportSettings* pDwgDxfExportSettings, [in] VARIANT_BOOL overwrite, [out,retval] int* pResult)
+    [func] HRESULT GetTransformFromEmbeddedModelView([in] int embeddedModelViewId, [in] int viewPartIndex, [out,retval] ITransform3D** Transform)
+
+enum AutocadVersion  {None} []
+    AutocadVersion_v2000 = 0
+    AutocadVersion_v2004 = 1
+    AutocadVersion_v2007 = 2
+    AutocadVersion_v2010 = 3
+    AutocadVersion_v2013 = 4
+    AutocadVersion_v2018 = 5
+
+dispatch ITitleBlockInstance : IDispatch  {7b27f1d3-150b-46c2-a7e5-5225f09a863e} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT RowCount([out,retval] int* pRowCount)
+    [propget] HRESULT ColumnCount([out,retval] int* pColumnCount)
+    [func] HRESULT GetCellValue([in] int columnIndex, [in] int rowIndex, [out,retval] BSTR* pValue)
+
+dispatch IDwgDxfExportSettings : IDispatch  {071be5f8-0dd3-4494-8bbb-850965cf09b2} [dual,nonextensible,oleautomation,dispatchable]
+    [propput] HRESULT ExportSurfaceMaterial([in] VARIANT_BOOL _)
+    [propget] HRESULT ExportSurfaceMaterial([out,retval] VARIANT_BOOL* pExportSurfaceMaterial)
+    [propput] HRESULT ExportTextBackgroundColor([in] VARIANT_BOOL _)
+    [propget] HRESULT ExportTextBackgroundColor([out,retval] VARIANT_BOOL* pExportTextBackgroundColor)
+
+dispatch IProfileDescriptionManager : IDispatch  {8d95843d-4602-4b68-810a-d15f545971b8} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetProfileDescription([in] int Id, [out,retval] IProfileDescription** ppProfileDescription)
+
+dispatch IProfileDescription : IDispatch  {2c0e54a1-59af-4aef-8229-5e3e286fae91} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Id([out,retval] int* pId)
+
+dispatch IBeamStyleManager : IDispatch  {76fa5f0c-cfb5-4ec3-bece-4ebac9732bc5} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetBeamStyle([in] int Id, [out,retval] IBeamStyle** ppBeamStyle)
+
+dispatch IBeamStyle : IDispatch  {eac28f3a-f1a0-4d3d-a0e4-062ed0ea99b9} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Profile([out,retval] IProfile** ppProfile)
+
+dispatch IProfile : IDispatch  {1629b1f7-77a7-40ac-8f6a-ba7356f0fb4b} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT DescriptionId([out,retval] int* pId)
+    [propget] HRESULT Regions([out,retval] IRegion2DCollection** ppRegion2DCollection)
+    [func] HRESULT GetCenterOfMass([out,retval] Point2D* pPoint)
+    [propget] HRESULT Parameters([out,retval] IParameterContainer** ppParameterContainer)
+
+dispatch IRegion2DCollection : IDispatch  {b136e285-d326-4da6-98f2-a8fe7ddbae25} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] IRegion2D** ppRegion2D)
+
+dispatch IColumnStyleManager : IDispatch  {a9aca105-83bd-49df-9661-2eee7be9b8c1} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetColumnStyle([in] int Id, [out,retval] IColumnStyle** ppColumnStyle)
+
+dispatch IColumnStyle : IDispatch  {45b5b05e-fc6f-4c9d-ad9b-9be6f77a20dc} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Profile([out,retval] IProfile** ppProfile)
+
+dispatch ISystemStyleManager : IDispatch  {c2785f49-3d37-441c-97df-df4d2376cc2d} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetSystemStyle([in] int Id, [out,retval] ISystemStyle** ppSystemStyle)
+
+dispatch ISystemStyle : IDispatch  {7f7b8800-ab8c-4b93-9c05-1d658a749f80} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT SystemCategory([out,retval] SystemCategory* pSystemCategory)
+    [propget] HRESULT Designation([out,retval] BSTR* pDesignation)
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Color([out,retval] Color* pColor)
+
+enum SystemCategory  {None} []
+    SystemCategory_Unknown = 0
+    SystemCategory_DomesticColdWater = 2
+    SystemCategory_DomesticHotWater = 3
+    SystemCategory_DomesticSewerage = 4
+    SystemCategory_DomesticGasSupply = 5
+    SystemCategory_WaterFireExtinguishing = 6
+    SystemCategory_WaterHeating = 7
+    SystemCategory_GasFireExtinguishing = 8
+    SystemCategory_StormDrain = 9
+    SystemCategory_IndustrialColdWater = 10
+    SystemCategory_IndustrialHotWater = 11
+    SystemCategory_IndustrialSewerage = 12
+    SystemCategory_OtherPipeSystem = 13
+    SystemCategory_Ventilation = 14
+    SystemCategory_Exhaust = 15
+    SystemCategory_Pressurization = 16
+    SystemCategory_SmokeExhaust = 17
+    SystemCategory_Vacuum = 18
+    SystemCategory_OtherDuctSystem = 19
+    SystemCategory_LightingCircuit = 20
+    SystemCategory_PowerCircuit = 21
+    SystemCategory_OtherElectricalSystem = 22
+
+dispatch IPlumbingFixtureStyleManager : IDispatch  {90f39dbf-f0f1-41f7-815a-882f55bf7fd5} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetPlumbingFixtureStyle([in] int Id, [out,retval] IPlumbingFixtureStyle** ppPlumbingFixtureStyle)
+
+dispatch IPlumbingFixtureStyle : IDispatch  {adce0582-6871-439e-b119-a2985ed49a02} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Category([out,retval] PlumbingFixtureCategory* pCategory)
+
+enum PlumbingFixtureCategory  {None} []
+    PlumbingFixtureCategory_Other = 0
+    PlumbingFixtureCategory_ToiletPan = 1
+    PlumbingFixtureCategory_WashBasin = 2
+    PlumbingFixtureCategory_Bath = 3
+    PlumbingFixtureCategory_Sink = 4
+    PlumbingFixtureCategory_Shower = 5
+    PlumbingFixtureCategory_FloorDrain = 6
+    PlumbingFixtureCategory_RoofDrain = 7
+    PlumbingFixtureCategory_Bidet = 8
+    PlumbingFixtureCategory_Urinal = 9
+
+dispatch IEquipmentStyleManager : IDispatch  {0c823269-545e-40d1-abfe-03cfe082ef31} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT GetEquipmentStyle([in] int Id, [out,retval] IEquipmentStyle** ppEquipmentStyle)
+
+dispatch IEquipmentStyle : IDispatch  {66f65eb4-09b1-402b-b9e3-d11812926240} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propget] HRESULT Category([out,retval] EquipmentCategory* pCategory)
+
+enum EquipmentCategory  {None} []
+    EquipmentCategory_Other = 0
+    EquipmentCategory_Faucet = 1
+    EquipmentCategory_Manifold = 2
+    EquipmentCategory_Pump = 3
+    EquipmentCategory_WashingMachine = 4
+    EquipmentCategory_Radiator = 5
+    EquipmentCategory_TowelRadiator = 6
+    EquipmentCategory_ExpansionVessel = 7
+    EquipmentCategory_PlateHeatExchanger = 8
+    EquipmentCategory_Boiler = 9
+
+dispatch IIfcExportSettings : IDispatch  {b62f2b91-302b-4844-8ed3-f781de76e678} [dual,nonextensible,oleautomation,dispatchable]
+    [propput] HRESULT ParameterMappingFilePath([in] BSTR _)
+    [propget] HRESULT ParameterMappingFilePath([out,retval] BSTR* pFilePath)
+    [propput] HRESULT Version([in] IfcVersion _)
+    [propget] HRESULT Version([out,retval] IfcVersion* pIfcVersion)
+    [propput] HRESULT TypeMappingFilePath([in] BSTR _)
+    [propget] HRESULT TypeMappingFilePath([out,retval] BSTR* pFilePath)
+    [propput] HRESULT LayerMappingFilePath([in] BSTR _)
+    [propget] HRESULT LayerMappingFilePath([out,retval] BSTR* pFilePath)
+    [propput] HRESULT ApproximateCurves([in] VARIANT_BOOL _)
+    [propget] HRESULT ApproximateCurves([out,retval] VARIANT_BOOL* ApproximateCurves)
+    [propput] HRESULT VoidsAsReference([in] VARIANT_BOOL _)
+    [propget] HRESULT VoidsAsReference([out,retval] VARIANT_BOOL* VoidsAsReference)
+    [propput] HRESULT SplitObjectsWithLayeredMaterialIntoParts([in] VARIANT_BOOL _)
+    [propget] HRESULT SplitObjectsWithLayeredMaterialIntoParts([out,retval] VARIANT_BOOL* SplitObjectsWithLayeredMaterialIntoParts)
+    [propput] HRESULT GeometricRepresentationWithoutCutting([in] VARIANT_BOOL _)
+    [propget] HRESULT GeometricRepresentationWithoutCutting([out,retval] VARIANT_BOOL* GeometricRepresentationWithoutCutting)
+
+enum IfcVersion  {None} []
+    IfcVersion_4 = 1
+
+dispatch IProjectInfo : IDispatch  {0e1f3d79-34b1-47d4-83b5-2de09bf8b719} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Code([out,retval] BSTR* pCode)
+    [propput] HRESULT Code([in] BSTR _)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propput] HRESULT Name([in] BSTR _)
+    [propget] HRESULT Stage([out,retval] BSTR* pStage)
+    [propput] HRESULT Stage([in] BSTR _)
+    [propget] HRESULT Description([out,retval] BSTR* pDescription)
+    [propput] HRESULT Description([in] BSTR _)
+    [func] HRESULT GetProperties([out,retval] IPropertyContainer** ppPropertyContainer)
+    [propget] HRESULT UniqueId([out,retval] GUID* pUniqueId)
+    [propget] HRESULT UniqueIdS([out,retval] BSTR* pUniqueId)
+
+dispatch IBuildingInfo : IDispatch  {872aa77a-aecb-47ca-b4e4-1eb6b791c7e2} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Number([out,retval] BSTR* pNumber)
+    [propput] HRESULT Number([in] BSTR _)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propput] HRESULT Name([in] BSTR _)
+    [propget] HRESULT Description([out,retval] BSTR* pDescription)
+    [propput] HRESULT Description([in] BSTR _)
+    [func] HRESULT GetAddress([out,retval] IPostalAddress** ppAddress)
+    [func] HRESULT GetProperties([out,retval] IPropertyContainer** ppPropertyContainer)
+    [propget] HRESULT UniqueId([out,retval] GUID* pUniqueId)
+    [propget] HRESULT UniqueIdS([out,retval] BSTR* pUniqueId)
+    [propget] HRESULT Id([out,retval] int* pId)
+
+dispatch IPostalAddress : IDispatch  {022b1a15-13ad-4cc0-bda9-5c514b1a8cbd} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Addressee([out,retval] BSTR* pAddressee)
+    [propput] HRESULT Addressee([in] BSTR _)
+    [propget] HRESULT AddressLines([out,retval] SAFEARRAY(BSTR)* pAddressLines)
+    [propput] HRESULT AddressLines([in] SAFEARRAY(BSTR) _)
+    [propget] HRESULT PostalBox([out,retval] BSTR* pPostalBox)
+    [propput] HRESULT PostalBox([in] BSTR _)
+    [propget] HRESULT Town([out,retval] BSTR* pTown)
+    [propput] HRESULT Town([in] BSTR _)
+    [propget] HRESULT Region([out,retval] BSTR* pRegion)
+    [propput] HRESULT Region([in] BSTR _)
+    [propget] HRESULT Postcode([out,retval] BSTR* pPostalCode)
+    [propput] HRESULT Postcode([in] BSTR _)
+    [propget] HRESULT Country([out,retval] BSTR* pCountry)
+    [propput] HRESULT Country([in] BSTR _)
+
+dispatch ISiteInfo : IDispatch  {9e81e4e5-2843-46ab-9f26-9ef191adb22d} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Number([out,retval] BSTR* pNumber)
+    [propput] HRESULT Number([in] BSTR _)
+    [propget] HRESULT Name([out,retval] BSTR* pName)
+    [propput] HRESULT Name([in] BSTR _)
+    [propget] HRESULT Description([out,retval] BSTR* pDescription)
+    [propput] HRESULT Description([in] BSTR _)
+    [func] HRESULT GetAddress([out,retval] IPostalAddress** ppAddress)
+    [func] HRESULT GetProperties([out,retval] IPropertyContainer** ppPropertyContainer)
+    [propget] HRESULT UniqueId([out,retval] GUID* pUniqueId)
+    [propget] HRESULT UniqueIdS([out,retval] BSTR* pUniqueId)
+
+dispatch IEntityCollection : IDispatch  {6d193059-9942-488e-8667-e39e4fdb448e} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetById([in] int Id, [out,retval] IEntity** ppEntity)
+    [func] HRESULT GetIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT GetByUniqueId([in] GUID Id, [out,retval] IEntity** ppEntity)
+    [func] HRESULT GetByUniqueIdS([in] BSTR Id, [out,retval] IEntity** ppEntity)
+    [func] HRESULT GetUniqueIds([out,retval] IGuidCollection** ppUniqueIds)
+    [func] HRESULT Contains([in] int Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT ContainsUniqueId([in] GUID Id, [out,retval] VARIANT_BOOL* pContains)
+    [func] HRESULT ContainsUniqueIdS([in] BSTR Id, [out,retval] VARIANT_BOOL* pContains)
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT GetByIndex([in] int index, [out,retval] IEntity** ppEntity)
+    [func] HRESULT Remove([in] int Id)
+    [func] HRESULT RemoveByUniqueId([in] GUID Id)
+    [func] HRESULT RemoveByUniqueIdS([in] BSTR Id)
+    [func] HRESULT Clear()
+    [func] HRESULT CreateNewEntityArgs([out,retval] INewEntityArgs** ppArgs)
+    [func] HRESULT Create([in] INewEntityArgs* pArgs, [out,retval] IEntity** ppEntity)
+
+dispatch IUndoStack : IDispatch  {05997cb0-a64b-4a39-9298-810afc79c464} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Undo()
+    [func] HRESULT Redo()
+    [func] HRESULT HasUndo([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT HasRedo([out,retval] VARIANT_BOOL* pResult)
+
+dispatch IEngineeringObjectConnector : IDispatch  {404fc5fc-e6cc-4e15-90fa-d7e2e7c57fa3} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT CreatePipeSystemConnectionParameters([out,retval] IPipeSystemConnectionParameters** ppPipeSystemConnectionParameters)
+    [func] HRESULT CreatePipeSystemConnection([in] IPipeSystemConnectionParameters* pPipeSystemConnectionParameters, [in] int sourceId, [in] int sourcePort, [in] int targetId, [in] int targetPort, [in] SystemCategory SystemCategory, [out,retval] IDispatch** ppOut)
+    [func] HRESULT CreateDuctSystemConnectionParameters([out,retval] IDuctSystemConnectionParameters** ppDuctSystemConnectionParameters)
+    [func] HRESULT CreateDuctSystemConnection([in] IDuctSystemConnectionParameters* pDuctSystemConnectionParameters, [in] int sourceId, [in] int sourcePort, [in] int targetId, [in] int targetPort, [in] SystemCategory SystemCategory, [out,retval] IDispatch** ppOut)
+    [func] HRESULT CreateElectricalSystemConnectionParameters([out,retval] IElectricalSystemConnectionParameters** ppElectricalSystemConnectionParameters)
+    [func] HRESULT CreateElectricalSystemConnection([in] IElectricalSystemConnectionParameters* pElectricalSystemConnectionParameters, [in] int sourceId, [in] int sourcePort, [in] int targetId, [in] int targetPort, [in] SystemCategory SystemCategory, [out,retval] IDispatch** ppOut)
+
+dispatch IPipeSystemConnectionParameters : IDispatch  {69c88e87-b0bf-4593-af21-183e043fc23b} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ConsiderEnclosingStructuresMagistral([out,retval] VARIANT_BOOL* value)
+    [propput] HRESULT ConsiderEnclosingStructuresMagistral([in] VARIANT_BOOL _)
+    [propget] HRESULT ConsiderEnclosingStructuresBranch([out,retval] VARIANT_BOOL* value)
+    [propput] HRESULT ConsiderEnclosingStructuresBranch([in] VARIANT_BOOL _)
+    [propget] HRESULT HeightMagistral([out,retval] double* routeHeight)
+    [propput] HRESULT HeightMagistral([in] double _)
+    [propget] HRESULT HeightBranch([out,retval] double* routeHeight)
+    [propput] HRESULT HeightBranch([in] double _)
+    [propget] HRESULT OffsetMagistral([out,retval] double* routeOffset)
+    [propput] HRESULT OffsetMagistral([in] double _)
+    [propget] HRESULT OffsetBranch([out,retval] double* routeOffset)
+    [propput] HRESULT OffsetBranch([in] double _)
+    [func] HRESULT AddPipeStyleMagistral([in] int pipeStyleId, [in] int insulationId)
+    [func] HRESULT AddPipeStyleBranch([in] int pipeStyleId, [in] int insulationId)
+    [func] HRESULT DeletePipeStyleMagistral([in] int pipeStyleId)
+    [func] HRESULT DeletePipeStyleBranch([in] int pipeStyleId)
+    [func] HRESULT SetInsulationIdMagistral([in] int pipeStyleId, [in] int insulationId)
+    [func] HRESULT SetInsulationIdBranch([in] int pipeStyleId, [in] int insulationId)
+    [func] HRESULT GetInsulationIdMagistral([in] int pipeStyleId, [out,retval] int* pInsulationId)
+    [func] HRESULT GetInsulationIdBranch([in] int pipeStyleId, [out,retval] int* pInsulationId)
+    [func] HRESULT AddPipeFittingStyle([in] int pipeFittingStyleId)
+    [func] HRESULT DeletePipeFittingStyle([in] int pipeFittingStyleId)
+
+dispatch IDuctSystemConnectionParameters : IDispatch  {d83b9f0b-aa36-4387-98ab-337c1329b512} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ConsiderEnclosingStructuresMagistral([out,retval] VARIANT_BOOL* value)
+    [propput] HRESULT ConsiderEnclosingStructuresMagistral([in] VARIANT_BOOL _)
+    [propget] HRESULT ConsiderEnclosingStructuresBranch([out,retval] VARIANT_BOOL* value)
+    [propput] HRESULT ConsiderEnclosingStructuresBranch([in] VARIANT_BOOL _)
+    [propget] HRESULT HeightMagistral([out,retval] double* routeHeight)
+    [propput] HRESULT HeightMagistral([in] double _)
+    [propget] HRESULT HeightBranch([out,retval] double* routeHeight)
+    [propput] HRESULT HeightBranch([in] double _)
+    [propget] HRESULT OffsetMagistral([out,retval] double* routeOffset)
+    [propput] HRESULT OffsetMagistral([in] double _)
+    [propget] HRESULT OffsetBranch([out,retval] double* routeOffset)
+    [propput] HRESULT OffsetBranch([in] double _)
+    [func] HRESULT AddDuctStyleMagistral([in] int ductStyleId, [in] int insulationId)
+    [func] HRESULT AddDuctStyleBranch([in] int ductStyleId, [in] int insulationId)
+    [func] HRESULT DeleteDuctStyleMagistral([in] int ductStyleId)
+    [func] HRESULT DeleteDuctStyleBranch([in] int ductStyleId)
+    [func] HRESULT SetInsulationIdMagistral([in] int ductStyleId, [in] int insulationId)
+    [func] HRESULT SetInsulationIdBranch([in] int ductStyleId, [in] int insulationId)
+    [func] HRESULT GetInsulationIdMagistral([in] int ductStyleId, [out,retval] int* pInsulationId)
+    [func] HRESULT GetInsulationIdBranch([in] int ductStyleId, [out,retval] int* pInsulationId)
+    [func] HRESULT AddDuctFittingStyle([in] int ductFittingStyleId)
+    [func] HRESULT DeleteDuctFittingStyle([in] int ductFittingStyleId)
+
+dispatch IElectricalSystemConnectionParameters : IDispatch  {d98d9646-3580-4957-bf33-be490930f7f6} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ConsiderEnclosingStructures([out,retval] VARIANT_BOOL* value)
+    [propput] HRESULT ConsiderEnclosingStructures([in] VARIANT_BOOL _)
+    [propget] HRESULT Height([out,retval] double* routeHeight)
+    [propput] HRESULT Height([in] double _)
+    [propget] HRESULT offset([out,retval] double* routeOffset)
+    [propput] HRESULT offset([in] double _)
+    [func] HRESULT AddElectricalCircuitLineStyle([in] int electricalCircuitLineStyleId)
+    [func] HRESULT DeleteElectricalCircuitLineStyle([in] int electricalCircuitLineStyleId)
+
+enum PublishResult  {None} []
+    PublishResult_OK = 0
+    PublishResult_UndefinedError = 1
+    PublishResult_ErrorAlreadyPublished = 2
+    PublishResult_ErrorTimeOut = 3
+    PublishResult_ErrorNoConnection = 4
+
+enum SynchronizeResult  {None} []
+    SynchronizeResult_OK = 0
+    SynchronizeResult_ErrorNoConnection = 1
+    SynchronizeResult_ErrorNotPublished = 2
+    SynchronizeResult_ErrorNotAuthorized = 3
+    SynchronizeResult_ErrorNoLicense = 4
+
+dispatch IView : IDispatch  {86ae7780-872d-421b-aeb4-a984a5a9afc8} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT Type([out,retval] ViewType* pType)
+
+dispatch IModelView : IView  {26e2531e-bebb-4691-817d-d47c932d05e5} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT SetObjectsVisibility([in] SAFEARRAY(int) objectIds, [in] VARIANT_BOOL visible_)
+    [func] HRESULT IsObjectVisible([in] int objectId, [out,retval] VARIANT_BOOL* pVisible)
+    [func] HRESULT SetObjectsVisualStyle([in] SAFEARRAY(int) objectIds, [in] VisualStyle visualStyle_)
+    [func] HRESULT GetObjectVisualStyle([in] int objectId, [out,retval] VisualStyle* pVisualStyle)
+    [propput] HRESULT VisualStyle([in] VisualStyle _)
+    [propget] HRESULT VisualStyle([out,retval] VisualStyle* pVisualStyle)
+    [func] HRESULT ShowObjects([in] SAFEARRAY(int) objectIds)
+    [propget] HRESULT RepresentedEntityId([out,retval] int* pRepresentedEntityId)
+    [func] HRESULT GetVisibleObjects([out,retval] SAFEARRAY(int)* pVisibleObjectIds)
+    [func] HRESULT GetHiddenObjects([out,retval] SAFEARRAY(int)* pHiddenObjectIds)
+    [func] HRESULT GetInterfaceByName([in] BSTR interfaceName, [out,retval] IDispatch** ppInterface)
+    [propput] HRESULT ActiveLevelId([in] int _)
+    [propget] HRESULT ActiveLevelId([out,retval] int* pLevelId)
+    [func] HRESULT ShowObjectsAnimated([in] SAFEARRAY(int) objectIds)
+
+enum VisualStyle  {None} []
+    VisualStyle_Default = 0
+    VisualStyle_Wireframe = 1
+    VisualStyle_Monochrome = 2
+    VisualStyle_Color = 3
+    VisualStyle_Textured = 4
+
+dispatch IView3DParams : IDispatch  {30312349-6caa-4263-a6c9-720bf1e88f0c} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Camera([out,retval] ICamera3D** ppCamera)
+
+dispatch ILevelViewParams : IDispatch  {63004d82-81b0-4127-bd0b-d1d977081953} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT LevelId([out,retval] int* pId)
+
+dispatch IEvent : IDispatch  {4a745d03-5417-4a01-8ea0-3700ae967411} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetEventType([out,retval] EventType* pType)
+
+enum EventType  {None} []
+    EventType_EventTypeNone = 0
+    EventType_ProjectClose = 1
+    EventType_ApplicationClose = 2
+
+dispatch IApplicationCloseEvent : IEvent  {8b4f0728-578d-43a1-b6b5-f02f75e72e92} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Prevent()
+
+dispatch IProjectCloseEvent : IEvent  {208b6d44-70cc-483e-a82c-35e6fec4b326} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Prevent()
+
+enum PageOrientation  {None} []
+    PageOrientation_Portrait = 1
+    PageOrientation_Landscape = 2
+
+dispatch IArc2D : IDispatch  {4792885f-579e-4eda-948d-8923485715bc} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetPlacement([out,retval] IPlacement2D** ppPlacement2D)
+    [func] HRESULT GetRadius([out,retval] double* pPoint3D)
+    [func] HRESULT GetRadiusA([out,retval] double* pRadiusA)
+    [func] HRESULT GetRadiusB([out,retval] double* pRadiusB)
+    [func] HRESULT GetBeginAngle([out,retval] double* pAngle)
+    [func] HRESULT GetEndAngle([out,retval] double* pAngle)
+    [func] HRESULT GetBeginGlobalAngle([out,retval] double* pAngle)
+    [func] HRESULT GetEndGlobalAngle([out,retval] double* pAngle)
+    [func] HRESULT IsCircular([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT IsClockwise([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT GetCenter([out,retval] Point2D* pCenter)
+
+dispatch IPolyCurve2D : IDispatch  {e62a932a-63af-4d16-bfcb-6dc44b729374} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetSegmentCount([out,retval] int* pCount)
+    [func] HRESULT GetSegment([in] int index, [out,retval] ICurve2D** ppCurve2D)
+
+dispatch ICurve2DCollection : IDispatch  {8fd0c47d-e71c-4e29-9665-94c33e63dc79} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT Get([in] int index, [out,retval] ICurve2D** ppCurve2D)
+
+dispatch IArc3D : IDispatch  {1764ec4a-3ace-43df-ae25-04cabd72288d} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetPlacement([out,retval] IPlacement3D** ppPlacement3D)
+    [func] HRESULT GetRadius([out,retval] double* pPoint3D)
+    [func] HRESULT GetRadiusA([out,retval] double* pRadiusA)
+    [func] HRESULT GetRadiusB([out,retval] double* pRadiusB)
+    [func] HRESULT GetBeginAngle([out,retval] double* pAngle)
+    [func] HRESULT GetEndAngle([out,retval] double* pAngle)
+    [func] HRESULT GetCenter([out,retval] Point3D* pCenter)
+    [func] HRESULT IsCircular([out,retval] VARIANT_BOOL* pResult)
+
+dispatch IPolyCurve3D : IDispatch  {6d082b10-9bf0-450c-8004-148899856224} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetSegmentCount([out,retval] int* pCount)
+    [func] HRESULT GetSegment([in] int index, [out,retval] ICurve3D** ppCurve3D)
+
+dispatch IBeamParams : IDispatch  {4096183c-2ba3-4885-a00b-0f795eabfe9b} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetBaseline([out,retval] ICurve3D** ppBaseline)
+    [propget] HRESULT StyleId([out,retval] int* pStyleId)
+    [func] HRESULT GetProfilePlacement([out,retval] IPlacement2D** ppPlacement2D)
+    [func] HRESULT GetProfilePlacementOnBaseline([in] double param, [out,retval] IPlacement3D** ppPlacement3D)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+
+dispatch IColumnParams : IDispatch  {30dc338c-c769-4302-9160-61fda5ba7a02} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Height([out,retval] double* pHeight)
+    [propget] HRESULT StyleId([out,retval] int* pStyleId)
+    [func] HRESULT GetProfilePlacement([out,retval] IPlacement2D** ppPlacement2D)
+    [propget] HRESULT Position([out,retval] Point3D* pPosition)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+
+dispatch IFloorParams : IDispatch  {453c023d-219f-4d9f-b5eb-a35312fc370b} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetContour([out,retval] ICurve2D** ppContour)
+    [propget] HRESULT Thickness([out,retval] double* pThickness)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [func] HRESULT GetDependentObjectIds([out,retval] SAFEARRAY(int)* pIds)
+
+dispatch IWallParams : IDispatch  {25147c94-4ef4-4af6-8427-e4b972529d35} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetContour([out,retval] IWallContour** ppContour)
+    [propget] HRESULT Height([out,retval] double* pHeight)
+    [propget] HRESULT Thickness([out,retval] double* pThickness)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [func] HRESULT GetDependentObjectIds([out,retval] SAFEARRAY(int)* pIds)
+
+dispatch IWallContour : IDispatch  {befe6679-e31f-481d-b765-d066b431a804} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetCenterLine([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetBaseline([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetLeftCurve([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetRightCurve([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetBeginCurve([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetEndCurve([out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT GetContour([out,retval] ICurve2D** ppCurve2D)
+
+dispatch IWindowParams : IDispatch  {5677902a-2b9c-4ddb-a4de-ed3711c251fc} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Position([out,retval] Point3D* pPoint3D)
+    [propget] HRESULT Width([out,retval] double* pWidth)
+    [propget] HRESULT Height([out,retval] double* pHeight)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [func] HRESULT GetAffectedObjectIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT CalculateProjection([out,retval] ICurve2D** ppProjection)
+
+dispatch IDoorParams : IDispatch  {9b61b244-db0d-448e-8912-6be23b8c1aa3} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Position([out,retval] Point3D* pPoint3D)
+    [propget] HRESULT Width([out,retval] double* pWidth)
+    [propget] HRESULT Height([out,retval] double* pHeight)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [func] HRESULT GetAffectedObjectIds([out,retval] SAFEARRAY(int)* pIds)
+    [func] HRESULT CalculateProjection([out,retval] ICurve2D** ppProjection)
+
+dispatch ILine3DParams : IDispatch  {17a34aee-c4db-46c8-9275-3f04ac2ec0d7} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetBaseline([out,retval] ICurve3D** ppBaseline)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [propget] HRESULT Color([out,retval] Color* pColor)
+    [propget] HRESULT Style([out,retval] LineStyle* pStyle)
+
+enum LineStyle  {None} []
+    LineStyle_None = 0
+    LineStyle_Continuous = 1
+    LineStyle_Dashed = 2
+    LineStyle_LongDashedDotted = 3
+    LineStyle_Dotted = 4
+    LineStyle_LongDashedDoubleDotted = 5
+    LineStyle_LongDashedTriplicateDotted = 6
+    LineStyle_LongDashedShortDashed = 7
+    LineStyle_LongDashedDoubleShortDashed = 8
+    LineStyle_DashedSpaced = 9
+    LineStyle_DashedDotted = 10
+    LineStyle_DoubleDashedDotted = 11
+    LineStyle_DashedDoubleDotted = 12
+    LineStyle_DoubleDashedDoubleDotted = 13
+    LineStyle_DashedTriplicateDotted = 14
+    LineStyle_DoubleDashedTriplicateDotted = 15
+
+dispatch IOpeningParams : IDispatch  {777a1a04-55b4-4c5c-ba0a-87495592a31a} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetContour([out,retval] ICurve2D** ppContour)
+    [propget] HRESULT Thickness([out,retval] double* pThickness)
+    [propget] HRESULT VerticalOffset([out,retval] double* pOffset)
+    [func] HRESULT GetAffectedObjectIds([out,retval] SAFEARRAY(int)* pIds)
+
+dispatch IRouteParams : IDispatch  {944227ae-299e-4b60-8557-f14b7492e6e4} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetContour([out,retval] ICurve3D** ppContour)
+    [propget] HRESULT SourceModelObjectId([out,retval] int* pModelObjectId)
+    [propget] HRESULT TargetModelObjectId([out,retval] int* pModelObjectId)
+    [propget] HRESULT SystemStyleId([out,retval] int* pStyleId)
+    [func] HRESULT GetJointCount([out,retval] int* pCount)
+    [func] HRESULT GetJointParams([] int index, [out,retval] RouteJointParams* ppRouteJoint)
+    [func] HRESULT GetObjectOnRouteCount([out,retval] int* pCount)
+    [func] HRESULT GetObjectOnRoutePlacement([] int index, [out,retval] IObjectOnRoutePlacement** ppObjectOnRoutePlacement)
+    [func] HRESULT GetFlowSegmentCount([out,retval] int* pCount)
+    [func] HRESULT GetFlowSegmentPlacement([] int index, [out,retval] IFlowSegmentPlacement** ppFlowSegmentPlacement)
+    [propget] HRESULT SourcePortIndex([out,retval] int* pPortIndex)
+    [propget] HRESULT TargetPortIndex([out,retval] int* pPortIndex)
+
+record RouteJointParams  {f11c7ef5-cad9-4ac6-9b9a-70bb3b7da59c} []
+    int routeId;
+    double parameter;
+
+dispatch IObjectOnRoutePlacement : IDispatch  {693650f8-47fd-46a8-8380-d43f07d9ae12} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [propget] HRESULT parameter([out,retval] double* pParameter)
+
+dispatch IFlowSegmentPlacement : IDispatch  {f8c12054-c1ff-4605-8c01-f1926123aa92} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Id([out,retval] int* pId)
+    [func] HRESULT GetBaseline([out,retval] ICurve3D** ppBaseline)
+
+dispatch IScreenshotSettings : IDispatch  {f21fc0e1-f0c0-46df-9ae1-54a7c03fdaa9} [dual,nonextensible,oleautomation,dispatchable]
+    [propput] HRESULT Width([in] int _)
+    [propget] HRESULT Width([out,retval] int* pWidth)
+    [propput] HRESULT Height([in] int _)
+    [propget] HRESULT Height([out,retval] int* pHeight)
+
+dispatch IScreenshotService : IDispatch  {d3af0c63-0929-4e7f-a4a6-04849dbfa2e6} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT MakeScreenshot([in] IScreenshotSettings* pSettings, [out,retval] IImage** ppImage)
+    [func] HRESULT CreateSettings([out,retval] IScreenshotSettings** ppSettings)
+
+dispatch ICollaborationSettings : IDispatch  {bbfbeabb-6643-4dc4-9b6e-14a06529dc3a} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT HostName([out,retval] BSTR* HostName)
+    [propget] HRESULT Port([out,retval] int* Port)
+    [propget] HRESULT UserName([out,retval] BSTR* UserName)
+    [propget] HRESULT AccessKey([out,retval] BSTR* AccessKey)
+    [propget] HRESULT RealtimeCollaboration([out,retval] VARIANT_BOOL* RealtimeCollaboration)
+
+dispatch IRoofSlopes : IDispatch  {05cc27df-c496-4fbc-be1a-a0b116c4d07b} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT Count([out,retval] int* pCount)
+    [func] HRESULT GetRoofEdgeShape([in] int slopeIndex, [out,retval] RoofEdgeShape* pRoofEdgeShape)
+    [func] HRESULT SetRoofEdgeShape([in] int slopeIndex, [in] RoofEdgeShape RoofEdgeShape)
+    [func] HRESULT GetSlopeAngle([in] int slopeIndex, [out,retval] double* pSlopeAngle)
+    [func] HRESULT SetSlopeAngle([in] int slopeIndex, [in] double slopeAngle)
+    [func] HRESULT GetSlopeLevel([in] int slopeIndex, [out,retval] double* pSlopeLevel)
+    [func] HRESULT SetSlopeLevel([in] int slopeIndex, [in] double slopeLevel)
+    [func] HRESULT GetOverhang([in] int slopeIndex, [out,retval] double* pOverhang)
+    [func] HRESULT SetOverhang([in] int slopeIndex, [in] double overhang)
+
+enum RoofEdgeShape  {None} []
+    RoofEdgeShape_SingleSlope = 0
+    RoofEdgeShape_Gable = 1
+
+dispatch IPortPipeParams : IDispatch  {ef141d65-6fe0-4360-9b93-9ad624b16c25} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ConnectionType([out,retval] PipeConnectionType* pPipeConnectionType)
+    [propget] HRESULT NominalDiameter([out,retval] double* pNominalDiameter)
+
+enum PipeConnectionType  {None} []
+    PipeConnectionType_Weld = 0
+    PipeConnectionType_Flange = 1
+    PipeConnectionType_Compressed = 2
+    PipeConnectionType_Socket = 3
+    PipeConnectionType_Thread = 4
+    PipeConnectionType_QuickConnection = 5
+    PipeConnectionType_Glue = 6
+    PipeConnectionType_FusionWelding = 7
+    PipeConnectionType_Grooved = 8
+
+dispatch IPortDuctParams : IDispatch  {6278350a-7888-4e51-9a29-acbd6b651d55} [dual,nonextensible,oleautomation,dispatchable]
+    [propget] HRESULT ConnectionType([out,retval] DuctConnectionType* pDuctConnectionType)
+    [propget] HRESULT DuctProfile([out,retval] DuctProfile* pDuctProfile)
+    [propget] HRESULT NominalDiameter([out,retval] double* pNominalDiameter)
+    [propget] HRESULT NominalWidth([out,retval] double* pNominalWidth)
+    [propget] HRESULT NominalHeight([out,retval] double* pNominalHeight)
+
+enum DuctConnectionType  {None} []
+    DuctConnectionType_Drawband = 0
+    DuctConnectionType_SlipOn = 1
+    DuctConnectionType_DriveSlip = 2
+    DuctConnectionType_Weld = 3
+    DuctConnectionType_Flange = 4
+
+enum DuctProfile  {None} []
+    DuctProfile_Circle = 0
+    DuctProfile_Rect = 1
+
+enum PipeThreadSize  {None} []
+    PipeThreadSize_D0_25 = 0
+    PipeThreadSize_D0_375 = 1
+    PipeThreadSize_D0_50 = 2
+    PipeThreadSize_D0_75 = 3
+    PipeThreadSize_D1_0 = 4
+    PipeThreadSize_D1_25 = 5
+    PipeThreadSize_D1_50 = 6
+    PipeThreadSize_D2_0 = 7
+    PipeThreadSize_D2_5 = 8
+    PipeThreadSize_D3_0 = 9
+    PipeThreadSize_D3_5 = 10
+    PipeThreadSize_D4_0 = 11
+    PipeThreadSize_D5_0 = 12
+    PipeThreadSize_D6_0 = 13
+
+dispatch IMath : IDispatch  {90752235-e251-4746-b5da-bf10025429b4} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT CreateLineSegment3D([in] Point3D startPoint, [in] Point3D endPoint, [out,retval] ICurve3D** ppCurve3D)
+    [func] HRESULT CreateArc3DByCenterStartEndPoints([in] Point3D centerPoint, [in] Point3D startPoint, [in] Point3D endPoint, [in] VARIANT_BOOL clockwise, [out,retval] ICurve3D** ppCurve3D)
+    [func] HRESULT CreateArc3DByThreePoints([in] Point3D startPoint, [in] Point3D intermediatePoint, [in] Point3D endPoint, [out,retval] ICurve3D** ppCurve3D)
+    [func] HRESULT CreateCircle3D([in] Point3D centerPoint, [in] Vector3D normalVector, [in] double radius, [out,retval] ICurve3D** ppCurve3D)
+    [func] HRESULT CreateCompositeCurve3D([in] SAFEARRAY(ICurve3D*) curves, [out,retval] ICurve3D** ppCurve3D)
+    [func] HRESULT CreateLineSegment2D([in] Point2D startPoint, [in] Point2D endPoint, [out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT CreateArc2DByCenterStartEndPoints([in] Point2D centerPoint, [in] Point2D startPoint, [in] Point2D endPoint, [in] VARIANT_BOOL clockwise, [out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT CreateArc2DByThreePoints([in] Point2D startPoint, [in] Point2D intermediatePoint, [in] Point2D endPoint, [out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT CreateCircle2D([in] Point2D centerPoint, [in] double radius, [out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT CreateCompositeCurve2D([in] SAFEARRAY(ICurve2D*) curves, [out,retval] ICurve2D** ppCurve2D)
+    [func] HRESULT CreatePlacement2D([in] Point2D Origin, [in] Vector2D AxisX, [out,retval] IPlacement2D** Placement2D)
+    [func] HRESULT CreatePlacement3D([in] Point3D Origin, [in] Vector3D AxisX, [in] Vector3D AxisZ, [out,retval] IPlacement3D** Placement3D)
+
+enum ViewDirection  {None} []
+    ViewDirection_Bottom = 1
+    ViewDirection_Top = 2
+    ViewDirection_Front = 3
+    ViewDirection_Back = 4
+    ViewDirection_Left = 5
+    ViewDirection_Right = 6
+
+enum ProjectionType  {None} []
+    ProjectionType_Isometric = 1
+    ProjectionType_Dimetric = 2
+    ProjectionType_Cavalier30 = 3
+    ProjectionType_Cavalier45 = 4
+    ProjectionType_Cavalier60 = 5
+    ProjectionType_Cabinet30 = 6
+    ProjectionType_Cabinet45 = 7
+    ProjectionType_Cabinet60 = 8
+    ProjectionType_Military30 = 9
+    ProjectionType_Military45 = 10
+    ProjectionType_Military60 = 11
+
+enum AxonometricAxesOrientation  {None} []
+    AxonometricAxesOrientation_Left = 1
+    AxonometricAxesOrientation_Right = 2
+
+dispatch _ISelectionEvents : IDispatch  {175a3cec-1e06-47fa-aaf6-ce8148d06f54} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT OnModelSelectionChanged()
+
+dispatch _IApplicationEvents : IDispatch  {23317d10-a9d1-49e1-b2f2-00d4e5507140} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT OnBeforeApplicationClose([in] IApplicationCloseEvent* pEvent)
+    [func] HRESULT OnBeforeProjectClose([in] IProjectCloseEvent* pEvent)
+    [func] HRESULT OnProjectCreated()
+    [func] HRESULT OnProjectOpened([in] BSTR filePath_)
+    [func] HRESULT OnProjectSaved([in] BSTR filePath_)
+    [func] HRESULT OnProjectClosed()
+    [func] HRESULT OnActiveViewChanged([in] int activatedViewId)
+    [func] HRESULT OnBeforeViewClose([in] int closingViewId)
+    [func] HRESULT OnViewClosed([in] int closedViewId)
+    [func] HRESULT OnConnectedToServer()
+    [func] HRESULT OnDisconnectedFromServer()
+
+dispatch _IActionEvents : IDispatch  {c9e692d6-2163-4fd3-be06-11b723316b6e} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT OnTriggered()
+    [func] HRESULT OnToggled([] VARIANT_BOOL Checked)
+
+dispatch _IModelViewEvents : IDispatch  {1cb0acb5-6e19-4676-85cc-be70256ed7ea} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT OnObjectsVisibilityChanged([in] SAFEARRAY(int) pShowedObjectIds, [in] SAFEARRAY(int) pHiddenObjectIds)
+    [func] HRESULT OnObjectsVisualStyleChanged([in] SAFEARRAY(int) pChangedObjectIds, [in] VisualStyle newVisualStyle)
+    [func] HRESULT OnViewVisualStyleChanged([in] VisualStyle newVisualStyle)
+
+dispatch _IProjectCollaborationEvents : IDispatch  {a1088f2f-60a9-44e9-b472-0e9615c63d2b} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT OnProjectPublished([in] PublishResult PublishResult)
+    [func] HRESULT OnProjectSynchronized([in] SynchronizeResult SynchronizeResult)
+
+coclass Application : IApplication, IExternalConnection  {c94a380a-02f2-427b-8fd3-7d6572e16556} [cancreate]
+    // Renga Application class
+
+dispatch IApplication : IDispatch  {ee71e77c-64bb-45a1-9311-9945c13a82dc} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT Enable()
+    [func] HRESULT Disable()
+    [propput] HRESULT Enabled([in] VARIANT_BOOL _)
+    [propget] HRESULT Enabled([out,retval] VARIANT_BOOL* pEnabled)
+    [func] HRESULT GetMainWindowHandle([out,retval] int* pHwnd)
+    [propget] HRESULT ActiveView([out,retval] IView** ppView)
+    [propget] HRESULT UI([out,retval] IUI** ppUI)
+    [func] HRESULT HasProject([out,retval] VARIANT_BOOL* pResult)
+    [propget] HRESULT Project([out,retval] IProject** ppProject)
+    [propget] HRESULT Selection([out,retval] ISelection** ppSelection)
+    [func] HRESULT GetCurrentLocale([out,retval] BSTR* pLocale)
+    [func] HRESULT CreateProject([out,retval] int* pResult)
+    [func] HRESULT CreateProjectFromTemplate([in] BSTR fileName, [out,retval] int* pResult)
+    [func] HRESULT ImportIfcProject([in] BSTR fileName, [out,retval] int* pResult)
+    [func] HRESULT OpenProject([in] BSTR fileName, [out,retval] int* pResult)
+    [func] HRESULT CloseProject([in] VARIANT_BOOL discardChanges, [out,retval] int* pResult)
+    [func] HRESULT Quit()
+    [propget] HRESULT Visible([out,retval] VARIANT_BOOL* pVisible)
+    [propput] HRESULT Visible([in] VARIANT_BOOL _)
+    [func] HRESULT CreateIfcExportSettings([out,retval] IIfcExportSettings** ppIfcExportSettings)
+    [propget] HRESULT Version([out,retval] ProductVersion* pProductVersion)
+    [propget] HRESULT VersionS([out,retval] BSTR* pProductVersion)
+    [propget] HRESULT LastError([out,retval] BSTR* pLastError)
+    [propput] HRESULT LastError([in] BSTR _)
+    [propget] HRESULT HasLastError([out,retval] VARIANT_BOOL* pResult)
+    [func] HRESULT OpenViewByEntity([in] int RepresentedEntityId, [out,retval] IView** ppView)
+    [propget] HRESULT Math([out,retval] IMath** ppMath)
+    [propget] HRESULT ProductName([out,retval] BSTR* pProductName)
+    [func] HRESULT CloseView([in] int viewId)
+    [propget] HRESULT ConnectedToServer([out,retval] VARIANT_BOOL* connected)
+    [propget] HRESULT CollaborationSettings([out,retval] ICollaborationSettings** CollaborationSettings)
+
+dispatch ISelection : IDispatch  {7ef3b7d7-8854-49dd-bc2c-81cca3fb4b47} [dual,nonextensible,oleautomation,dispatchable]
+    [func] HRESULT GetSelectedObjects([out,retval] SAFEARRAY(int)* pObjectIds)
+    [func] HRESULT SetSelectedObjects([in] SAFEARRAY(int) objectIds)
+
+record ProductVersion  {993e83d1-ee95-4eed-9da9-0c962d7502dd} []
+    int Major;
+    int Minor;
+    int Patch;
+    int BuildNumber;
+
+interface IExternalConnection : IUnknown  {00000019-0000-0000-c000-000000000046} []
+    [func] unsigned int AddConnection([in] unsigned int extconn, [in] unsigned int reserved)
+    [func] unsigned int ReleaseConnection([in] unsigned int extconn, [in] unsigned int reserved, [in] int fLastReleaseCloses)

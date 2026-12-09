@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RengaMcp.Bridge: separate process started by the MCP server.
+    Talks to the MCP server over stdin/stdout (newline-delimited JSON) and to Renga
+    over out-of-process COM (Running Object Table, IDispatch late binding).
+
+    No NuGet packages are used on purpose: the bridge must build offline with the
+    plain .NET 8 SDK, and COM type-library references (COMReference) are not
+    supported by `dotnet build` (they require the .NET Framework MSBuild).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <RootNamespace>RengaMcp.Bridge</RootNamespace>
+    <AssemblyName>RengaMcp.Bridge</AssemblyName>
+    <Version>0.3.0</Version>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Unsafe code is used only in Com/RawDispatch.cs to call IDispatch through the exact interface vtable. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>8.0-recommended</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: XML comments are not required on every public member of internal-use DTOs. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- COM interop is Windows-only; the same binary runs on Linux for unit tests and
+         reports PLATFORM_NOT_SUPPORTED for any Renga call. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(UseAppHost)' == ''">
+    <!-- An apphost (RengaMcp.Bridge.exe) is produced when building on Windows. On other
+         platforms the framework-dependent DLL is started with `dotnet RengaMcp.Bridge.dll`. -->
+    <UseAppHost Condition="!$([MSBuild]::IsOSPlatform('Windows'))">false</UseAppHost>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RengaMcp.Bridge.Tests" />
+  </ItemGroup>
+
+</Project>

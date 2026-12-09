@@ -1,0 +1,13 @@
+# build outputs
+bridge/bin/
+bridge/**/bin/
+bridge/**/obj/
+server/node_modules/
+server/dist/
+server/dist-test/
+tools/sdk-constdump/bin/
+tools/sdk-constdump/obj/
+# reports and logs
+smoke-*.json
+smoke-*.jsonl
+*.log
